@@ -1,0 +1,95 @@
+{
+  "description": "Feature reports must cite existing sources, at least one code source, and a test source when verification is claimed at 2.",
+  "cases": [
+    {
+      "id": "check-json-bad-provenance",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 1,
+            "json": {
+              "assertions": [
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/zero-match/READINESS.md: missing source: sdd.sources pattern matches no files: `src/missing/**`"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/docs-only/READINESS.md: sdd.sources has no code source"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/placeholder-source/READINESS.md: unresolved placeholder in sdd.sources: `src/<id>/**`"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/missing-sources/READINESS.md: missing sdd.sources"
+                },
+                {
+                  "path": ["warnings"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/no-test-source/READINESS.md: Verification context is 2 but sdd.sources cites no test source"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "not_contains",
+                  "value": "docs/sdd/features/no-test-source/READINESS.md: Verification context is 2 but sdd.sources cites no test source"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "not_contains",
+                  "value": "docs/sdd/features/export-report/READINESS.md"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-human-bad-provenance",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}"],
+          "expect": {
+            "returncode": 1,
+            "stdout_contains": [
+              "[ERROR] docs/sdd/features/zero-match/READINESS.md: missing source:",
+              "[WARN] docs/sdd/features/no-test-source/READINESS.md: Verification context is 2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "manifest-excludes-feature-report-sources",
+      "steps": [
+        {
+          "argv": ["manifest", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {
+                  "path": ["manifest", "docs"],
+                  "op": "not_contains",
+                  "value": "docs/sdd/features/no-test-source/READINESS.md"
+                },
+                {
+                  "path": ["manifest", "docs"],
+                  "op": "not_contains",
+                  "value": "docs/sdd/features/zero-match/READINESS.md"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

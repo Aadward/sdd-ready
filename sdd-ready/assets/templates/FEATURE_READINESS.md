@@ -9,7 +9,6 @@ sdd:
     - docs/ARCHITECTURE.md
     - docs/QUALITY.md
     - docs/INDEX.md
-    - docs/sdd/features/<id>/REQUEST.md
     - src/main/**
     - src/test/**
   verified: <YYYY-MM-DD>

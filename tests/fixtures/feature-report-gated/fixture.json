@@ -1,0 +1,59 @@
+{
+  "description": "A valid feature report that invokes both conditional gates with every required row and decision filled.",
+  "cases": [
+    {
+      "id": "check-json-gated",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {"path": ["errors"], "op": "equals", "value": []},
+                {"path": ["warnings"], "op": "equals", "value": []}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-strict-gated",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--strict", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {"path": ["errors"], "op": "equals", "value": []},
+                {"path": ["warnings"], "op": "equals", "value": []}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "manifest-excludes-gated-report",
+      "steps": [
+        {
+          "argv": ["manifest", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {
+                  "path": ["manifest", "docs"],
+                  "op": "not_contains",
+                  "value": "docs/sdd/features/gated-report/READINESS.md"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

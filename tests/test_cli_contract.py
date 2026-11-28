@@ -57,10 +57,11 @@ STALE_WARNINGS = [
     "docs/sdd/READINESS.md: evidence changed since last manifest; refresh needed",
     "docs/sdd/UNKNOWNS.md: evidence changed since last manifest; refresh needed",
 ]
-FEATURE_WARNINGS = [
+FEATURE_ERRORS = [
     "docs/sdd/features/blocked-export/READINESS.md: missing/invalid `- Verdict: <READY|READY_WITH_ASSUMPTIONS|NOT_READY>` (unfilled menus are invalid)",
-    "docs/sdd/features/blocked-export/READINESS.md: missing `## Gaps` section",
     "docs/sdd/features/blocked-export/READINESS.md: missing `## Scores` section",
+    "docs/sdd/features/blocked-export/READINESS.md: missing `## Assumptions` section",
+    "docs/sdd/features/blocked-export/READINESS.md: missing `## Gaps` section",
 ]
 
 
@@ -307,12 +308,12 @@ class JsonShapeTest(unittest.TestCase):
 
         self.assertIs(document["written"], False)
 
-    def test_feature_report_json_pins_feature_warnings(self) -> None:
+    def test_feature_report_json_pins_feature_errors(self) -> None:
         result = run_helper(["check", "--root", str(fixture("feature-report")), "--json"])
-        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.returncode, 1, result.stderr)
         document = parse_json(self, result)
-        self.assertEqual(document["errors"], [])
-        self.assertEqual(document["warnings"], FEATURE_WARNINGS)
+        self.assertEqual(document["errors"], FEATURE_ERRORS)
+        self.assertEqual(document["warnings"], [])
 
 
 class HumanOutputTest(unittest.TestCase):
@@ -371,9 +372,9 @@ class HumanOutputTest(unittest.TestCase):
 
     def test_feature_report_human_output(self) -> None:
         result = run_helper(["check", "--root", str(fixture("feature-report"))])
-        self.assertEqual(result.returncode, 0, result.stderr)
-        for warning in FEATURE_WARNINGS:
-            self.assertIn(f"- [WARN] {warning}", result.stdout)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        for error in FEATURE_ERRORS:
+            self.assertIn(f"- [ERROR] {error}", result.stdout)
 
     def test_manifest_stale_human_output(self) -> None:
         result = run_helper(["manifest", "--root", str(fixture("stale"))])
@@ -607,6 +608,51 @@ class ImportAndCopySmokeTest(unittest.TestCase):
             document = parse_json(self, check_result)
             self.assertEqual(document["errors"], [])
             self.assertEqual(document["warnings"], [])
+
+
+class FeatureReportFreshnessTest(unittest.TestCase):
+    def test_changed_source_does_not_flag_a_point_in_time_report(self) -> None:
+        with copied_fixture("feature-report-gated") as root:
+            before = run_helper(["check", "--root", str(root), "--json"])
+            self.assertEqual(before.returncode, 0, before.stderr)
+            before_document = parse_json(self, before)
+            self.assertEqual(before_document["errors"], [])
+            self.assertEqual(before_document["warnings"], [])
+
+            source = root / "src" / "app.py"
+            source.write_text(
+                source.read_text(encoding="utf-8") + "\n# changed after assessment\n",
+                encoding="utf-8",
+            )
+
+            after = run_helper(["check", "--root", str(root), "--json"])
+            self.assertEqual(after.returncode, 0, after.stderr)
+            after_document = parse_json(self, after)
+            self.assertEqual(after_document["errors"], [])
+            feature_warnings = [
+                warning
+                for warning in after_document["warnings"]
+                if "docs/sdd/features/" in warning
+            ]
+            self.assertEqual(feature_warnings, [])
+
+    def test_deleted_cited_source_is_an_error_not_a_stale_warning(self) -> None:
+        with copied_fixture("feature-report-gated") as root:
+            (root / "test" / "test_app.py").unlink()
+            result = run_helper(["check", "--root", str(root), "--json"])
+            self.assertEqual(result.returncode, 1, result.stderr)
+            document = parse_json(self, result)
+            self.assertIn(
+                "docs/sdd/features/gated-report/READINESS.md: missing source: "
+                "sdd.sources pattern matches no files: `test/**`",
+                document["errors"],
+            )
+            self.assertFalse(
+                any(
+                    "docs/sdd/features/" in warning and "refresh needed" in warning
+                    for warning in document["warnings"]
+                )
+            )
 
 
 class DeterminismTest(unittest.TestCase):

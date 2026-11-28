@@ -1,0 +1,60 @@
+{
+  "description": "A report that invokes a conditional gate must include every required row and a non-empty decision cell.",
+  "cases": [
+    {
+      "id": "check-json-bad-gates",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 1,
+            "json": {
+              "assertions": [
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/contract-gap/READINESS.md: contract-change gate is missing row `Old/sibling endpoint retirement`"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/contract-gap/READINESS.md: contract-change gate row `Field mapping`: empty Status"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/security-gap/READINESS.md: security-change gate is missing row `Credential storage`"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/security-gap/READINESS.md: security-change gate row `401 vs 403`: empty Evidence"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "not_contains",
+                  "value": "docs/sdd/features/export-report/READINESS.md"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-human-bad-gates",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}"],
+          "expect": {
+            "returncode": 1,
+            "stdout_contains": [
+              "[ERROR] docs/sdd/features/contract-gap/READINESS.md: contract-change gate is missing row",
+              "[ERROR] docs/sdd/features/security-gap/READINESS.md: security-change gate is missing row"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
