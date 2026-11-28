@@ -8,6 +8,7 @@
 - **Petclinic A bootstrap**: 2018 plain tree, 14 docs, `check` 0/0, readiness **L2**. `PROJECT.md` records “No user administration, login, or authorization” as a non-goal.
 - **Petclinic F4 remote auth**: v1 `NOT_READY`, 0 false READY, critical recall 72% (below target), 1 debt over-block, missing C1/C6 halves and scope conflict. v2 94.4–100%; v3 against the final 0.3.0 skill: `NOT_READY`, **9/9 = 100% recall** by two independent evaluators, **0 false READY**, **0 over-blocking**, 8 blocking access-contract gaps, 1 security-debt gap, 1 verification gap, 8/8 gate rows, explicit scope conflict, auth-enabled negative tests.
 - **Calibration aggregate**: 4/4 verdicts defensible, 0 false READY, F1–F3 average ~84%, F4 v3 100%, overall ~88%.
+- **Final 0.3.0 B-only rerun (ticket 10)**: F1 45.0–52.5%, F2 83.3% all-item / 87.5% behavior-critical, F3 90%, F4 adjudicated 72.2%; **2/3 READY_WITH_ASSUMPTIONS, 0 false READY**, F1 below the 80% target. The calibration did not pass and **L3 is not achieved**. Report: [`final-calibration-0.3.0.md`](final-calibration-0.3.0.md).
 
 ## Skill changes
 
