@@ -21,6 +21,23 @@ smoke plus copied-skill run. `test_script_hygiene.py` proves the helper imports
 only the standard library and that `inventory`, `check`, and `manifest` run
 with network audit events blocked.
 
+## Host loadability
+
+`test_skill_package.py` covers the installable package: copied-package
+invariants, frontmatter shape, absence of downstream/PR artifacts, and
+link containment. The real-host checks are manual because they need the host
+CLIs:
+
+```bash
+python tests/host_smoke.py claude
+python tests/host_smoke.py opencode
+```
+
+See [`../docs/host-loadability.md`](../docs/host-loadability.md) for the
+reference-validator command, the OpenCode `OPENCODE_BIN` setting, and the
+latest local results. `host_smoke.py` is intentionally not named `test_*`, so
+`unittest discover` does not run it or depend on a host install.
+
 ## Fixtures
 
 Every directory under `tests/fixtures` with a `fixture.json` descriptor is

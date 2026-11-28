@@ -26,6 +26,8 @@ B is **non-interactive**: it scores 5 dimensions, returns `READY` / `READY_WITH_
 - **`docs/historical-calibration-report.md`** — 3 historical features on frozen pre-feature trees, evaluator judgments, and false-READY/over-block fixes.
 - **`docs/design.md`** — earlier long-form analysis; some sections are superseded.
 - **`docs/research/`** — primary-source research and Java pilot candidates.
+- **`docs/downstream/`** — PR/review backlog kept outside the installable skill package.
+- **`docs/host-loadability.md`** — package validation, host smoke commands, and local results.
 
 ## Context layer
 
@@ -58,8 +60,12 @@ Copy `sdd-ready/` into your agent's skills directory:
 - OpenCode project: `.opencode/skills/sdd-ready/`
 - OpenCode global: `~/.config/opencode/skills/sdd-ready/`
 - Claude Code: `~/.claude/skills/sdd-ready/` or `.claude/skills/sdd-ready/`
+- Codex project: `.agents/skills/sdd-ready/` (OpenCode also scans this path)
+- Codex user: `~/.agents/skills/sdd-ready/`
 
 Then ask: “Use sdd-ready to bootstrap this repo” or “Use sdd-ready to assess this feature.”
+
+Validate the package and run the host smokes with the commands in [`docs/host-loadability.md`](docs/host-loadability.md).
 
 ## Verify the helper script
 
@@ -85,3 +91,7 @@ python -m unittest discover -s tests -v
 ```
 
 Fixtures live under `tests/fixtures/`; each has a `fixture.json` descriptor. See [`tests/README.md`](tests/README.md) for the fixture format and how to add one. CI runs the harness on push and pull request for Python 3.9 and 3.12 on Linux and Windows.
+
+## License
+
+Proprietary; no open-source grant. The skill declares `license: UNLICENSED` in its frontmatter.
