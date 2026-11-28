@@ -1,0 +1,72 @@
+# sdd-ready
+
+Make a repository ready for spec-driven development (SDD), and tell the truth about whether a feature is ready to implement.
+
+`sdd-ready` is **framework-agnostic**: it builds the project context layer and assesses feature readiness, but does not generate requirements/spec/design/tasks, implement code, or open PRs.
+
+## Two capabilities
+
+| | A. Project readiness | B. Feature readiness |
+|---|---|---|
+| Mode | `bootstrap` / `refresh` / `audit` | `assess` |
+| Input | repository, docs, code, tests | one feature/requirement |
+| Output | context docs + `docs/sdd/READINESS.md` | `docs/sdd/features/<id>/READINESS.md` |
+| Question | Is this project/domain ready for most new features? | Is this feature implementation-ready now? |
+| Writes project docs? | Yes; A is the only writer | No; read-only diagnosis |
+
+A is **explore-first, ask-last**: it reads code/tests/docs, drafts with evidence/confidence, and only asks at most 5 high-impact questions after evidence is exhausted.
+
+B is **non-interactive**: it scores 5 dimensions, returns `READY` / `READY_WITH_ASSUMPTIONS` / `NOT_READY`, and lists missing context mapped to A's docs. It never writes project docs or SDD artifacts.
+
+## Contents
+
+- **`sdd-ready/`** — the Agent Skill (v0.2). See [`sdd-ready/README.md`](sdd-ready/README.md).
+- **`docs/design-final.md`** — the final shared design (start here).
+- **`docs/pilot-cargo-report.md`** — the Cargo Tracker A/B pilot report, audit fixes, and skill changes.
+- **`docs/historical-calibration-report.md`** — 3 historical features on frozen pre-feature trees, evaluator judgments, and false-READY/over-block fixes.
+- **`docs/design.md`** — earlier long-form analysis; some sections are superseded.
+- **`docs/research/`** — primary-source research and Java pilot candidates.
+
+## Context layer
+
+```text
+AGENTS.md
+docs/PROJECT.md
+docs/domain/<context>.md  (or DOMAIN.md)
+docs/ARCHITECTURE.md
+docs/GLOSSARY.md
+docs/DECISIONS.md
+docs/QUALITY.md
+docs/INDEX.md
+docs/sdd/UNKNOWNS.md
+docs/sdd/AUTONOMY.md
+docs/sdd/READINESS.md
+```
+
+Every non-obvious claim has an anchor (path#symbol, test, config, ADR) and a confidence label. Docs are refreshed incrementally from evidence; stale docs are guilty until verified.
+
+## Status
+
+- v0.2 scaffold: A/B modes, references, templates, stdlib helper script.
+- Pilot plan: `eclipse-ee4j/cargotracker` first, 3 historical features, `1chz/realworld-java21-springboot3` as modern control.
+- Not in scope: SDD artifact generation, implementation, PR review; those are downstream.
+
+## Install
+
+Copy `sdd-ready/` into your agent's skills directory:
+
+- OpenCode project: `.opencode/skills/sdd-ready/`
+- OpenCode global: `~/.config/opencode/skills/sdd-ready/`
+- Claude Code: `~/.claude/skills/sdd-ready/` or `.claude/skills/sdd-ready/`
+
+Then ask: “Use sdd-ready to bootstrap this repo” or “Use sdd-ready to assess this feature.”
+
+## Verify the helper script
+
+```bash
+python sdd-ready/scripts/sdd_ready.py inventory --root .
+python sdd-ready/scripts/sdd_ready.py check --root .
+python sdd-ready/scripts/sdd_ready.py manifest --root . --write
+```
+
+Python is optional; no network, no third-party packages.
