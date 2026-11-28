@@ -21,6 +21,8 @@ Two different readiness questions. Do not merge them.
 - L3: all six are 2; 3 unseen features calibrate to at least 2/3 READY/READY_WITH_ASSUMPTIONS; **zero false READY**, all verdicts defensible; no blocking gap. One false READY fails calibration regardless of the 2/3 count.
 - L4: L3 + sustained refresh + calibration maintained.
 
+L3 requires `ARCHITECTURE` and `DECISIONS` content: Architecture & technical and Decision & autonomy must both score 2. The files are optional and may be merged into `AGENTS.md` or a single decisions file; `check` warns when they are absent, and that warning is intentional — it does not invalidate a merged layout.
+
 Default target: L3 for the target context. Below L3, A can still run and B can still assess, but B must show context gaps and should not overclaim.
 
 ### Context layouts

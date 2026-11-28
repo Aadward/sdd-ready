@@ -27,7 +27,9 @@ different evidence.
 
 ## <context>
 
-Level: <L0|L1|L2|L3|L4>
+Level: <level>
+
+Choose one of L0, L1, L2, L3, or L4; a menu such as `L2/L3` is invalid.
 
 ### Scores
 

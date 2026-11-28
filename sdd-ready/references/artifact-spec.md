@@ -24,6 +24,8 @@ Every document must answer a question that code and tests cannot answer quickly.
 
 This is a menu, not a mandate. Small repos may merge `ARCHITECTURE` into `AGENTS.md` and `DECISIONS` into one file. Do not create empty documents.
 
+For L3, the **content** of `ARCHITECTURE` and `DECISIONS` is required: Architecture & technical and Decision & autonomy must both score 2. The files are optional and may be merged into `AGENTS.md` or a single decisions file; `check` warns when they are absent, and that warning does not invalidate a merged layout.
+
 ## Evidence and confidence
 
 Every non-obvious claim gets an anchor or a confidence label.
@@ -82,7 +84,7 @@ Rules:
 
 - `kind`: `agents`, `project`, `domain`, `architecture`, `glossary`, `decisions`, `quality`, `index`, `unknowns`, `autonomy`, `readiness`, `feature-readiness`, `sources`, `state`.
 - `scope`: `global` or a bounded context/module.
-- `confidence`: `verified`, `inferred`, `mixed`, `assumed`.
+- `confidence`: `verified`, `inferred`, `mixed`, `assumed`, `decided`.
 - `sources`: globs/paths used as evidence. Be specific; avoid `**/*` and generated metadata. Do not use `docs/**` unless the doc intentionally depends on the whole docs tree; broad globs make every doc stale on any edit and hide real drift. For Java, use `src/main/java/**` and `src/test/java/**`; for Maven/Gradle modules, include the module path.
 - `verified`: date of last verification, not last edit.
 - `baseline` (optional): the git commit the evidence was checked against; record it when the repo is a git checkout.
@@ -186,10 +188,12 @@ One entry per decision:
 
 ### AUTONOMY.md
 
+At bootstrap, A may create one conservative policy marked `confidence: assumed`. After the human confirms it, the file is human-owned (`confidence: decided`); A never edits confirmed content. Refresh may propose a diff but must not apply it without confirmation.
+
 - What A may infer without asking.
 - Hard stops that require a human.
 - Default when unsure (preserve current behavior + smallest reversible change).
-- Question budget (bootstrap ≤5).
+- Question budget (≤5 per run; refresh defaults to `UNKNOWNS.md` and asks only blocking/high-impact questions).
 - Stop conditions for bootstrap/refresh.
 - Never include secrets or customer data.
 

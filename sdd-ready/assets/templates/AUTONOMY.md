@@ -2,7 +2,7 @@
 sdd:
   kind: autonomy
   scope: global
-  confidence: decided
+  confidence: assumed
   sources:
     - docs/PROJECT.md
     - docs/domain/**
@@ -11,7 +11,9 @@ sdd:
 
 # Context autonomy policy
 
-<!-- Human-owned. Do not auto-change. Keep ≤100 lines. -->
+<!-- A creates this file at bootstrap with one conservative assumed policy. After
+     human confirmation it is human-owned; do not auto-change confirmed content.
+     Change `confidence` to `decided` only after confirmation. Keep ≤100 lines. -->
 
 ## A. What A may infer without asking
 
@@ -42,8 +44,9 @@ Additive annotations on a **local, non-remote** component (e.g. a local `@Schedu
 
 ## A. Question budget
 
-- Bootstrap/refresh: at most 5 high-impact questions.
-- Non-blocking gaps: write to `UNKNOWNS.md` and continue with defaults.
+- At most 5 high-impact questions per run.
+- Bootstrap asks must-ask questions after evidence is exhausted.
+- Refresh defaults to writing non-blocking gaps to `UNKNOWNS.md`; ask only blocking/high-impact questions.
 - Never ask a question that code/tests/docs can answer.
 
 ## B. Feature readiness

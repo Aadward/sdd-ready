@@ -49,7 +49,7 @@
 ## 6. When uncertain
 
 - Search `docs/DECISIONS.md`, `docs/sdd/UNKNOWNS.md`, and the code/tests first.
-- A may ask at most 5 high-impact questions after evidence is exhausted.
+- A may ask at most 5 high-impact questions per run after evidence is exhausted; refresh defaults to `docs/sdd/UNKNOWNS.md` and asks only blocking/high-impact questions.
 - B never asks; it outputs gaps.
 - If no structured question tool exists, write to `docs/sdd/UNKNOWNS.md` and continue with the documented default.
 

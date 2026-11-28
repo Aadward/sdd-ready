@@ -1,6 +1,8 @@
 # sdd-ready：最终共识（v0.2 设计基线）
 
-> 本文是 2026-11-28 对话后的收敛版本。早期分析见 `docs/design.md`；本文优先。
+> **历史文档。** 本文描述 v0.2 设计基线；当前安装的 skill 版本是 **0.3.0**。版本号、模板和 checker 以 `sdd-ready/SKILL.md`、`sdd-ready/references/` 和 `sdd-ready/scripts/sdd_ready_lib/` 为准。
+>
+> 本文是 2026-11-28 对话后的收敛版本。早期分析见 `docs/design.md`。
 > 一句话：**sdd-ready 不生产 SDD 工件，只负责“项目上下文是否足够”和“这个 feature 是否 implementation-ready”。**
 
 ## 1. 范围
@@ -66,7 +68,7 @@ SDD 框架（OpenSpec / Spec Kit / 自研）
 - L0：任一维度 0；
 - L1：全部 ≥1；
 - L2：全部 ≥1，且至少 3 维为 2；
-- L3：6 维全为 2，3 个未见 feature 校准至少 2/3 READY/READY_WITH_ASSUMPTIONS，无 blocking gap；
+- L3：6 维全为 2，3 个未见 feature 校准至少 2/3 READY/READY_WITH_ASSUMPTIONS，**false READY = 0**（零 false READY），无 blocking gap；
 - L4：L3 + 可持续 refresh + 校准保持。
 
 默认目标：目标域 L3。低于 L3 不拒绝运行，但 B 应降级并标注 context gaps。
@@ -94,6 +96,8 @@ docs/sdd/AUTONOMY.md
 docs/sdd/READINESS.md
 可选：SOURCES.md、STATE.md、manifest.json、refresh-log.md
 ```
+
+`ARCHITECTURE` / `DECISIONS` 的内容是 L3 必需；文件可合并进 `AGENTS.md` 或单一 decision 文件，checker 的缺失 warning 不代表布局无效。
 
 ## 4. B：Feature readiness
 
@@ -209,6 +213,7 @@ B assess → READINESS.md
 
 复杂度预算（任一触发就拆成 `sdd-ready` + `sdd-prepare`，共享 context 库/脚本）：
 
+- 宿主硬上限（host load budget）：`SKILL.md` ≤500 行 / ≤5k tokens；下面是内部拆分阈值，两者不是同一预算。
 - `SKILL.md` > 300 行或 > 2.5k tokens；
 - references > 8；
 - A/B 的 references 几乎不重叠；

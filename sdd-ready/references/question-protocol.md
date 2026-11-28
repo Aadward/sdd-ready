@@ -6,7 +6,7 @@ Goal: minimize human interruption without silently inventing business facts.
 
 ## Who asks
 
-- **A (bootstrap/refresh)** may ask at most 5 high-impact questions per run.
+- **A (bootstrap/refresh)** may ask at most 5 high-impact questions per run. Refresh defaults to writing non-blocking gaps to `UNKNOWNS.md`; only blocking/high-impact questions interrupt.
 - **B (assess)** is non-interactive. It never asks; it outputs a gap list with suggested questions/sources.
 - A is the only role that writes project docs. B only diagnoses.
 
@@ -55,7 +55,7 @@ Rules:
 
 ## Batching
 
-- A cap at 5 questions per bootstrap/refresh run.
+- A cap of 5 questions per bootstrap/refresh run; refresh defaults to `UNKNOWNS.md` and asks only blocking/high-impact questions.
 - Rank by `impact × blocking`; ask the top 5.
 - Group related questions in one message so the human can answer in one pass.
 - If the host has no structured question tool, write to `docs/sdd/UNKNOWNS.md` and continue with defaults; tell the user where to answer.

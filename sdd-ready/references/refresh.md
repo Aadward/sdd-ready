@@ -76,7 +76,7 @@ If a changed file maps to no doc, ask: is this a new capability/domain? If yes, 
 | PROJECT/DOMAIN/ARCHITECTURE/GLOSSARY/INDEX/QUALITY | A | Update with evidence; preserve human additions |
 | DECISIONS entries | Human + A | Human decisions win; A may propose/append |
 | UNKNOWNS answers | Human | Never overwrite; convert to decision |
-| AUTONOMY | Human | Do not auto-change; require confirmation |
+| AUTONOMY | A creates the initial assumed policy; human after confirmation | A never edits confirmed content; refresh proposes only |
 | AGENTS.md | A | Update its content; preserve human additions |
 | Human-written sections | Human | Read-only; record conflicts |
 | B readiness reports | B | Never edit during A refresh |

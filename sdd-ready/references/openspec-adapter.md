@@ -1,6 +1,6 @@
 # OpenSpec adapter (optional)
 
-OpenSpec is the first SDD framework adapter, **not a core dependency**. `sdd-ready` produces a framework-agnostic Markdown context layer and readiness reports. B (feature readiness) must not mention OpenSpec.
+OpenSpec is the first SDD framework adapter, **not a core dependency**. `sdd-ready` produces a framework-agnostic Markdown context layer and readiness reports. B (feature readiness) must not mention OpenSpec; the single B boundary rule lives in [feature-readiness.md#what-b-must-not-do](feature-readiness.md#what-b-must-not-do).
 
 Use this adapter only when A detects OpenSpec. Verified against OpenSpec 2.2.0 on 2026-11-28.
 

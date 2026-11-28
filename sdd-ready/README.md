@@ -16,16 +16,16 @@ Produces a compact, evidence-backed context layer:
 - `AGENTS.md` — router: commands, read order, hard boundaries, context rules.
 - `docs/PROJECT.md` — why/who/scope/non-goals/constraints.
 - `docs/domain/<context>.md` or `docs/DOMAIN.md` — invariants and `BR-*` rules.
-- `docs/ARCHITECTURE.md` — boundaries, flows, NFRs, build/runtime.
+- `docs/ARCHITECTURE.md` — boundaries, flows, NFRs, build/runtime (or its content merged into `AGENTS.md`; L3 requires the content, not the file).
 - `docs/GLOSSARY.md` — canonical terms.
-- `docs/DECISIONS.md` — ADRs.
+- `docs/DECISIONS.md` — ADRs (or a merged decisions section; L3 requires the content, not the file).
 - `docs/QUALITY.md` — tests, gates, build/runtime, risk areas.
 - `docs/INDEX.md` — capability → code → rules → tests.
 - `docs/sdd/UNKNOWNS.md` — human decision inbox.
 - `docs/sdd/AUTONOMY.md` — what A may infer vs ask.
 - `docs/sdd/READINESS.md` — 6 dimension scores, level, calibration, gaps.
 
-A is **explore-first, ask-last**: it reads code/tests/docs, drafts with confidence labels, and only asks at most 5 high-impact questions after evidence is exhausted. It never hands the user a blank questionnaire.
+A is **explore-first, ask-last**: it reads code/tests/docs, drafts with confidence labels, and only asks at most 5 high-impact questions per run after evidence is exhausted. Refresh defaults to `UNKNOWNS.md` and asks only blocking/high-impact questions. It never hands the user a blank questionnaire.
 
 ## B. Feature readiness
 
@@ -109,7 +109,7 @@ python <skill-dir>/scripts/sdd_ready.py manifest --root . --write
 - Framework-agnostic; OpenSpec is an optional adapter under `references/openspec-adapter.md`.
 - No SDD artifacts, implementation, PR, or review packet.
 - PR/downstream material lives outside this installable directory in the repository's `docs/downstream/`; it is not part of the skill package.
-- One skill for now; split A/B if the complexity budget in `SKILL.md` is exceeded.
+- One skill for now; split A/B if the internal split trigger in `SKILL.md` §Size budgets is exceeded.
 
 ## License
 

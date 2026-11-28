@@ -14,14 +14,14 @@ Make a repository ready for spec-driven development (SDD), and tell the truth ab
 | Question | Is this project/domain ready for most new features? | Is this feature implementation-ready now? |
 | Writes project docs? | Yes; A is the only writer | No; read-only diagnosis |
 
-A is **explore-first, ask-last**: it reads code/tests/docs, drafts with evidence/confidence, and only asks at most 5 high-impact questions after evidence is exhausted.
+A is **explore-first, ask-last**: it reads code/tests/docs, drafts with evidence/confidence, and only asks at most 5 high-impact questions per run after evidence is exhausted. Refresh defaults to `docs/sdd/UNKNOWNS.md` and asks only blocking/high-impact questions.
 
 B is **non-interactive**: it scores 5 dimensions, returns `READY` / `READY_WITH_ASSUMPTIONS` / `NOT_READY`, and lists missing context mapped to A's docs. It never writes project docs or SDD artifacts.
 
 ## Contents
 
-- **`sdd-ready/`** — the Agent Skill (v0.2). See [`sdd-ready/README.md`](sdd-ready/README.md).
-- **`docs/design-final.md`** — the final shared design (start here).
+- **`sdd-ready/`** — the Agent Skill (v0.3.0). See [`sdd-ready/README.md`](sdd-ready/README.md).
+- **`docs/design-final.md`** — the historical shared design baseline; read its version banner before treating it as current.
 - **`docs/pilot-cargo-report.md`** — the Cargo Tracker A/B pilot report, audit fixes, and skill changes.
 - **`docs/historical-calibration-report.md`** — 3 historical features on frozen pre-feature trees, evaluator judgments, and false-READY/over-block fixes.
 - **`docs/design.md`** — earlier long-form analysis; some sections are superseded.
@@ -49,7 +49,7 @@ Every non-obvious claim has an anchor (path#symbol, test, config, ADR) and a con
 
 ## Status
 
-- v0.2 scaffold: A/B modes, references, templates, stdlib helper script.
+- v0.3.0: A/B modes, references, templates, stdlib helper script, per-context readiness, enforced feature-report contract.
 - Pilot plan: `eclipse-ee4j/cargotracker` first, 3 historical features, `1chz/realworld-java21-springboot3` as modern control.
 - Not in scope: SDD artifact generation, implementation, PR review; those are downstream.
 
