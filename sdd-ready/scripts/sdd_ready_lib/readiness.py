@@ -162,10 +162,15 @@ def _has_list_content(body: str) -> bool:
     return False
 
 
+def _section_key(value: str) -> str:
+    """Normalize a section title while keeping the documented CJK aliases."""
+    return re.sub(r"[^0-9a-z\u4e00-\u9fff]+", "", strip_emphasis(value).lower())
+
+
 def _matching_sections(
     sections: Sequence[Tuple[str, str]], accepted: Set[str]
 ) -> List[Tuple[str, str]]:
-    return [section for section in sections if normalize_label(section[0]) in accepted]
+    return [section for section in sections if _section_key(section[0]) in accepted]
 
 
 def _validate_scores_body(body: str, prefix: str, errors: List[str]) -> None:

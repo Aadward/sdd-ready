@@ -38,7 +38,8 @@ that claims one readiness level for contexts with different evidence.
 2. **Index sections** — `docs/sdd/READINESS.md` declares a non-empty
    `sdd.contexts` list. Each context is an H2 section named after its context id.
 3. **Single (legacy)** — anything else. Existing single-context reports keep
-   their warning-only `Level:` check.
+   their warning-only `Level:` check. A one-context index (`contexts: [billing]`)
+   is still layout A; use the legacy report only when no contexts are declared.
 
 Layout contract:
 
