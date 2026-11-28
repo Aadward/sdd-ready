@@ -21,3 +21,4 @@
 - The `2/3 + 0 false READY` count is met, but **the calibration did not pass** because the critical-recall target is not met. **L3 is not achieved** (static dimensions remain L2; B-only calibration cannot certify L3).
 - Limitations: F1/F3/F4 A layers pre-final; F2 A refreshed at `addd13a`; F2/F3 single evaluator; F4 dual + adjudication; static only (no build/test/runtime); A→B reassessment N/A (no experiment).
 - Follow-up: investigate the F1 contract/payload recall regression (item 3 `locationCode`/`statusCode`; item 8 snapshot→register race) before claiming the skill is calibration-ready.
+- Merge verification: merged to `integration/sdd-ready-v0.3-conformance` as merge commit `1b8eb26`. Full harness `python -m unittest discover -s tests -v` → 187 tests, OK (1 skipped); `compileall` and `check --root tests/fixtures/clean` pass. Final report verified: F1–F3 separate from F4, F1 recall shortfall explicit, 0 false READY, L3 not achieved, calibration not passed.
