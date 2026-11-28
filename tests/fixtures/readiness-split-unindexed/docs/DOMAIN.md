@@ -1,0 +1,34 @@
+---
+sdd:
+  kind: domain
+  scope: global
+  confidence: decided
+  sources:
+    - src/**
+    - test/**
+  verified: 2026-01-15
+---
+
+# Domain: greetings
+
+## Bounded context
+
+- Owns: rendering a greeting.
+- Depends on: none.
+- Does not own: delivery channels.
+
+## Entities and lifecycle
+
+| Entity | States | Transitions |
+|---|---|---|
+| Greeting | rendered | none |
+
+## Invariants
+
+- A greeting always includes the supplied name.
+
+## Business rules
+
+| ID | Rule | Evidence | Test | Status |
+|---|---|---|---|---|
+| BR-GREET-001 | A greeting begins with "Hello". | `src/app.py` | `test/test_app.py` | verified |

@@ -20,7 +20,12 @@ from sdd_ready_lib.fsutil import read_text
 from sdd_ready_lib.frontmatter import sdd_meta
 from sdd_ready_lib.markdown import check_code_anchors, check_links
 from sdd_ready_lib.output import EXIT_FAIL, EXIT_OK, EXIT_USAGE, eprint, print_json
-from sdd_ready_lib.readiness import check_readiness
+from sdd_ready_lib.readiness import (
+    READINESS_CONTEXT_BUDGET,
+    READINESS_DIR,
+    detect_readiness_layout,
+    validate_readiness,
+)
 
 
 def check_secrets(doc: Path, text: str) -> Tuple[List[str], List[str]]:
@@ -64,6 +69,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     errors: List[str] = []
     warnings: List[str] = []
     docs: List[str] = []
+    readiness_layout = detect_readiness_layout(root)
 
     for rel in REQUIRED_DOCS:
         path = root / rel
@@ -97,6 +103,10 @@ def cmd_check(args: argparse.Namespace) -> int:
         else:
             docs.append(rel)
 
+    for _context, rel in readiness_layout.context_files:
+        if rel not in docs:
+            docs.append(rel)
+
     for rel in docs:
         path = root / rel
         text = read_text(path)
@@ -107,11 +117,15 @@ def cmd_check(args: argparse.Namespace) -> int:
         budget = BUDGETS.get(rel)
         if budget is None and rel.startswith("docs/domain/"):
             budget = 300
+        if rel == "docs/sdd/READINESS.md" and readiness_layout.layout == "index":
+            # Budget is enforced per H2 context section in validate_readiness.
+            budget = None
+        if rel.startswith(READINESS_DIR + "/"):
+            budget = READINESS_CONTEXT_BUDGET
         if budget is not None and line_count > budget:
             warnings.append(f"{rel}: {line_count} lines (budget {budget})")
         if PLACEHOLDER_RE.search(text):
             warnings.append(f"{rel}: contains TODO/TBD/待补充/待确认 placeholder")
-        warnings.extend(check_readiness(rel, text))
         if rel != "AGENTS.md":
             meta = sdd_meta(text)
             if not meta:
@@ -149,6 +163,10 @@ def cmd_check(args: argparse.Namespace) -> int:
                 warnings.extend(unknown_warnings)
             if open_count > 30:
                 warnings.append(f"{rel}: {open_count} open questions (budget 30; archive resolved entries)")
+
+    readiness_errors, readiness_warnings = validate_readiness(root)
+    errors.extend(readiness_errors)
+    warnings.extend(readiness_warnings)
 
     feature_errors, feature_warnings = check_feature_reports(root)
     errors.extend(feature_errors)

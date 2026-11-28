@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "root": ".",
+  "generated_at": "2026-11-28T08:04:53+00:00",
+  "git_head": "a131656",
+  "docs": {
+    "docs/ARCHITECTURE.md": {
+      "kind": "architecture",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "src/**"
+      ],
+      "files": [
+        "src/app.py"
+      ],
+      "hashes": {
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae"
+      }
+    },
+    "docs/DECISIONS.md": {
+      "kind": "decisions",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "docs/PROJECT.md"
+      ],
+      "files": [
+        "docs/PROJECT.md"
+      ],
+      "hashes": {
+        "docs/PROJECT.md": "0f3db8e781a4ec6ad6f817fca292053ca2410c556a2f5938f2634bd096b42bcd"
+      }
+    },
+    "docs/domain/billing.md": {
+      "kind": "domain",
+      "scope": "billing",
+      "verified": "2026-11-28",
+      "sources": [
+        "src/**",
+        "test/**"
+      ],
+      "files": [
+        "src/app.py",
+        "test/test_app.py"
+      ],
+      "hashes": {
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae",
+        "test/test_app.py": "5e43a6e28533f8c5f10f439f565e73079904f2ba0c2853715b9b9ff97e50725a"
+      }
+    },
+    "docs/domain/payments.md": {
+      "kind": "domain",
+      "scope": "payments",
+      "verified": "2026-11-28",
+      "sources": [
+        "src/**",
+        "test/**"
+      ],
+      "files": [
+        "src/app.py",
+        "test/test_app.py"
+      ],
+      "hashes": {
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae",
+        "test/test_app.py": "5e43a6e28533f8c5f10f439f565e73079904f2ba0c2853715b9b9ff97e50725a"
+      }
+    },
+    "docs/DOMAIN.md": {
+      "kind": "domain",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "src/**",
+        "test/**"
+      ],
+      "files": [
+        "src/app.py",
+        "test/test_app.py"
+      ],
+      "hashes": {
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae",
+        "test/test_app.py": "5e43a6e28533f8c5f10f439f565e73079904f2ba0c2853715b9b9ff97e50725a"
+      }
+    },
+    "docs/GLOSSARY.md": {
+      "kind": "glossary",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "src/**",
+        "test/**"
+      ],
+      "files": [
+        "src/app.py",
+        "test/test_app.py"
+      ],
+      "hashes": {
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae",
+        "test/test_app.py": "5e43a6e28533f8c5f10f439f565e73079904f2ba0c2853715b9b9ff97e50725a"
+      }
+    },
+    "docs/INDEX.md": {
+      "kind": "index",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "src/**",
+        "test/**"
+      ],
+      "files": [
+        "src/app.py",
+        "test/test_app.py"
+      ],
+      "hashes": {
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae",
+        "test/test_app.py": "5e43a6e28533f8c5f10f439f565e73079904f2ba0c2853715b9b9ff97e50725a"
+      }
+    },
+    "docs/PROJECT.md": {
+      "kind": "project",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "README.md",
+        "src/**"
+      ],
+      "files": [
+        "README.md",
+        "src/app.py"
+      ],
+      "hashes": {
+        "README.md": "3ed666c4691588afb6fc106b3a1984670682741977238dcb3424bd2db8e8851f",
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae"
+      }
+    },
+    "docs/QUALITY.md": {
+      "kind": "quality",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "test/**",
+        "src/**"
+      ],
+      "files": [
+        "src/app.py",
+        "test/test_app.py"
+      ],
+      "hashes": {
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae",
+        "test/test_app.py": "5e43a6e28533f8c5f10f439f565e73079904f2ba0c2853715b9b9ff97e50725a"
+      }
+    },
+    "docs/sdd/AUTONOMY.md": {
+      "kind": "autonomy",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "docs/PROJECT.md"
+      ],
+      "files": [
+        "docs/PROJECT.md"
+      ],
+      "hashes": {
+        "docs/PROJECT.md": "0f3db8e781a4ec6ad6f817fca292053ca2410c556a2f5938f2634bd096b42bcd"
+      }
+    },
+    "docs/sdd/READINESS.md": {
+      "kind": "readiness",
+      "scope": "monorepo",
+      "verified": "2026-11-28",
+      "sources": [
+        "docs/PROJECT.md",
+        "docs/domain/billing.md",
+        "docs/domain/payments.md",
+        "src/**",
+        "test/**"
+      ],
+      "files": [
+        "docs/PROJECT.md",
+        "docs/domain/billing.md",
+        "docs/domain/payments.md",
+        "src/app.py",
+        "test/test_app.py"
+      ],
+      "hashes": {
+        "docs/PROJECT.md": "0f3db8e781a4ec6ad6f817fca292053ca2410c556a2f5938f2634bd096b42bcd",
+        "docs/domain/billing.md": "4b76381e02d59e0ffffc511de873c8138806c79a236011bdd27bc64a79cff6f8",
+        "docs/domain/payments.md": "690b18f6db00e03c3614320c2b02c215a52ba5aa0bede1c80ed9bce08c99d46a",
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae",
+        "test/test_app.py": "5e43a6e28533f8c5f10f439f565e73079904f2ba0c2853715b9b9ff97e50725a"
+      }
+    },
+    "docs/sdd/UNKNOWNS.md": {
+      "kind": "unknowns",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "docs/PROJECT.md",
+        "src/**"
+      ],
+      "files": [
+        "docs/PROJECT.md",
+        "src/app.py"
+      ],
+      "hashes": {
+        "docs/PROJECT.md": "0f3db8e781a4ec6ad6f817fca292053ca2410c556a2f5938f2634bd096b42bcd",
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae"
+      }
+    }
+  }
+}

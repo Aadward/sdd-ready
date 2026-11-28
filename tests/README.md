@@ -35,6 +35,11 @@ Current fixtures:
 | `stale` | a source change after `manifest --write` is reported as stale evidence |
 | `feature-report` | a valid feature report is ignored and an invalid menu placeholder is warned about |
 | `missing-required-doc` | a missing required doc is a hard error (exit 1) and appears as `removed` in the manifest |
+| `readiness-multi-index` | a multi-context index with per-context H2 sections is clean, including a >100-line file whose sections stay within budget |
+| `readiness-multi-missing-context` | a context section without its own score table is a hard error |
+| `readiness-multi-global-score` | a multi-context report with a global `Level:` or score table is a hard error |
+| `readiness-split` | an index plus one complete readiness report per context is clean and visible to `manifest` |
+| `readiness-split-unindexed` | a context report missing from `sdd.contexts` is a hard error |
 
 ## Adding a fixture
 
