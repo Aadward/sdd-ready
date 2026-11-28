@@ -1,0 +1,53 @@
+name: skill-package
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate installable skill package
+    runs-on: ubuntu-latest
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Agent Skills reference validator and YAML parser
+        run: python -m pip install --disable-pip-version-check "skills-ref==0.1.1" pyyaml
+
+      - name: Validate SKILL.md frontmatter and naming
+        run: |
+          if command -v skills-ref >/dev/null 2>&1; then
+            skills-ref validate ./sdd-ready
+          else
+            agentskills validate ./sdd-ready
+          fi
+
+      - name: Run package and host-loadability invariants
+        run: python -m unittest discover -s tests -p "test_skill_package.py" -v
+
+      - name: Reject downstream or PR artifacts inside the skill
+        shell: bash
+        run: |
+          forbidden=$(find sdd-ready \( \
+            -iname '*downstream*' -o \
+            -iname '*pr-packet*' -o \
+            -iname '*review-packet*' -o \
+            -iname '*context-pack*' \
+          \) -print)
+          if [ -n "$forbidden" ]; then
+            echo "::error::downstream/PR artifacts must live outside sdd-ready/:"
+            echo "$forbidden"
+            exit 1
+          fi

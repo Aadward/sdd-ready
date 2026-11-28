@@ -57,6 +57,8 @@ There is no automatic `--from-readiness` mode.
 - OpenCode project: `.opencode/skills/sdd-ready/`
 - OpenCode global: `~/.config/opencode/skills/sdd-ready/`
 - Claude Code: `~/.claude/skills/sdd-ready/` or `.claude/skills/sdd-ready/`
+- Codex project: `.agents/skills/sdd-ready/` (OpenCode also scans this path)
+- Codex user: `~/.agents/skills/sdd-ready/`
 - Other hosts: copy the directory; the core is Markdown + optional Python stdlib.
 
 The `name` in `SKILL.md` matches the directory (`sdd-ready`), as required by the Agent Skills spec.
@@ -106,8 +108,12 @@ python <skill-dir>/scripts/sdd_ready.py manifest --root . --write
 
 - Framework-agnostic; OpenSpec is an optional adapter under `references/openspec-adapter.md`.
 - No SDD artifacts, implementation, PR, or review packet.
-- PR-related material is kept in `downstream/` for a later stage.
+- PR/downstream material lives outside this installable directory in the repository's `docs/downstream/`; it is not part of the skill package.
 - One skill for now; split A/B if the complexity budget in `SKILL.md` is exceeded.
+
+## License
+
+Proprietary; no open-source grant. The `SKILL.md` frontmatter declares `license: UNLICENSED`.
 
 ## Design
 

@@ -1,7 +1,23 @@
 ---
 name: sdd-ready
-description: Assesses whether a repository or a specific feature is ready for spec-driven development (SDD). Use to bootstrap or refresh a repository's project context (AGENTS.md, project/domain/architecture/glossary/decisions/quality/index docs) or to assess a feature and produce a readiness report with missing-context gaps. Framework-agnostic: produces no SDD artifacts and does not implement or open PRs.
-compatibility: Markdown-only core; optional Python 3.9+ standard library for inventory/check scripts; optional git; no network or external services required.
+description: >-
+  Use sdd-ready to assess readiness for spec-driven development (SDD),
+  bootstrap a repository's project context, refresh stale context docs, or
+  audit an existing context layer. Trigger when the user asks whether a
+  repository or feature is ready for SDD, needs AGENTS.md and
+  project/domain/architecture docs created, wants the context layer refreshed
+  after code changes, or needs a readiness verdict with missing-context gaps.
+  Framework-agnostic and evidence-based. Do not use for writing requirements,
+  specs, designs, tasks, implementation, or PR/review packets; not for
+  one-off code edits, codebase summaries, or inventing product, legal,
+  security, or compliance policy. An SDD framework owns downstream
+  artifacts; this skill only produces readiness scores and evidence-backed
+  project docs.
+compatibility: >-
+  Markdown-only core; optional Python 3.9+ standard library for
+  inventory/check scripts; optional git; no network or external services
+  required.
+license: UNLICENSED
 metadata:
   version: "0.3.0"
 ---
