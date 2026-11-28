@@ -83,6 +83,7 @@ class ValidationEvidenceDocumentTest(unittest.TestCase):
     def test_refresh_experiment_records_before_after_and_stale_set(self) -> None:
         for expected in (
             "2f4b2d077e8bf87fca30502cd9b332fc45636d90ec2beebd10e0121462c21618",
+            "10449470cde5c6732b6b15ffcdee3089614b293d109d48d31493dabac57ae7df",
             "18c976f12c3a27a59f8e1626e786206e0706e06e8f6b256515ff18fb05ead089",
             "9 stale",
             "docs/PROJECT.md",

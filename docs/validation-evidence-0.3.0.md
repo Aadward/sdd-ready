@@ -37,7 +37,7 @@ One targeted source change, exactly:
 |---|---|---|
 | `src/main/java/org/springframework/samples/petclinic/model/Owner.java:66` | `@Digits(fraction = 0, integer = 10)` | `@Digits(fraction = 0, integer = 12)` |
 
-The source edit was committed separately as **`687b1f2`** (`source: widen Owner telephone @Digits bound to 12`) before refresh, so the refresh diff contains only A's document edits.
+The source edit was committed separately as **`687b1f2`** (`source: widen Owner telephone @Digits bound to 12`) before refresh, so the refresh diff contains only A's document edits. Immediately after that source commit, before any doc edit, the tree hash was **`10449470cde5c6732b6b15ffcdee3089614b293d109d48d31493dabac57ae7df`** (121 files).
 
 Why this change: the only semantic claims are `docs/PROJECT.md:55` (“at most 10 integer digits”) and `docs/domain/clinic.md:54` (BR-CLINIC-001, the same limit). `QUALITY.md` and `READINESS.md` say telephone validation is untested, which remains true. `GLOSSARY.md` names telephone but states no limit. No test references `Digits` or a telephone bound; no build is needed.
 
@@ -93,7 +93,7 @@ Post-refresh verification:
 
 - `check --json`: **0 errors / 0 warnings**.
 - `manifest --dry-run`: **12 fresh / 0 stale / 0 new / 0 removed**.
-- SHA-256 tree hash: **`18c976f12c3a27a59f8e1626e786206e0706e06e8f6b256515ff18fb05ead089`**, **122 files** (the extra file is `refresh-log.md`).
+- SHA-256 tree hash: pre-refresh (post-source) **`10449470cde5c6732b6b15ffcdee3089614b293d109d48d31493dabac57ae7df`** (121 files) → post-refresh **`18c976f12c3a27a59f8e1626e786206e0706e06e8f6b256515ff18fb05ead089`** (122 files; the extra file is `refresh-log.md`).
 - Commit: **`3bea6f7`** (`refresh: update telephone bound in PROJECT and clinic; rebaseline manifest; log run`).
 
 ### 2.5 No-op refresh
