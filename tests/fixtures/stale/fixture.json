@@ -1,0 +1,95 @@
+{
+  "description": "Source evidence changed after the manifest was written; docs are stale.",
+  "cases": [
+    {
+      "id": "check-json-stale",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "required_keys": ["root", "errors", "warnings"],
+              "assertions": [
+                {"path": ["errors"], "op": "equals", "value": []},
+                {
+                  "path": ["warnings"],
+                  "op": "contains",
+                  "value": "docs/PROJECT.md: evidence changed since last manifest; refresh needed"
+                },
+                {"path": ["warnings"], "op": "not_contains", "value": "docs/PROJECT.md: missing required doc"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-human-stale",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}"],
+          "expect": {
+            "returncode": 0,
+            "stdout_contains": [
+              "[WARN] docs/PROJECT.md: evidence changed since last manifest; refresh needed",
+              "refresh needed"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-strict-stale",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--strict", "--json"],
+          "expect": {
+            "returncode": 1,
+            "json": {
+              "assertions": [
+                {"path": ["errors"], "op": "equals", "value": []},
+                {"path": ["warnings"], "op": "contains", "value": "docs/PROJECT.md: evidence changed since last manifest; refresh needed"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "manifest-json-stale",
+      "steps": [
+        {
+          "argv": ["manifest", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {"path": ["comparison", "status"], "op": "equals", "value": "ok"},
+                {"path": ["comparison", "docs", "docs/PROJECT.md", "status"], "op": "equals", "value": "stale"},
+                {"path": ["comparison", "docs", "docs/PROJECT.md", "changed"], "op": "contains", "value": "src/app.py"},
+                {"path": ["written"], "op": "equals", "value": false}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "manifest-human-stale",
+      "steps": [
+        {
+          "argv": ["manifest", "--root", "{root}"],
+          "expect": {
+            "returncode": 0,
+            "stdout_contains": [
+              "Stale: 8",
+              "stale: `docs/PROJECT.md`",
+              "src/app.py"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
