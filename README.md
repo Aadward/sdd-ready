@@ -24,6 +24,7 @@ B is **non-interactive**: it scores 5 dimensions, returns `READY` / `READY_WITH_
 - **`docs/design-final.md`** — the historical shared design baseline; read its version banner before treating it as current.
 - **`docs/pilot-cargo-report.md`** — the Cargo Tracker A/B pilot report, audit fixes, and skill changes.
 - **`docs/historical-calibration-report.md`** — 3 historical features on frozen pre-feature trees, evaluator judgments, false-READY/over-block fixes, and the design-final §9 metrics.
+- **`docs/final-calibration-0.3.0.md`** — final 0.3.0 B-only rerun: 2/3 READY_WITH_ASSUMPTIONS, 0 false READY, F1 45–52.5% (below the 80% target), F4 scored separately; the calibration did not pass and project L3 is not achieved.
 - **`docs/validation-evidence-0.3.0.md`** — refresh and audit proven end to end, with the N/A metric justifications and ticket-10 handoff.
 - **`docs/design.md`** — earlier long-form analysis; some sections are superseded.
 - **`docs/research/`** — primary-source research and Java pilot candidates.

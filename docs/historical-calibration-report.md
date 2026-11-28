@@ -1,5 +1,9 @@
 # Historical calibration report — Cargo Tracker + Petclinic remote auth
 
+> **Historical record — mixed v1–v4 skill versions.** The numbers below describe earlier skill iterations (F1 v1–v4, F2 v1, F3 v1–v2, F4 v1–v3). They are **not** the final 0.3.0 B-only calibration and must not be read as one. The final rerun against skill tree `26569313…8b3e` is in [`docs/final-calibration-0.3.0.md`](final-calibration-0.3.0.md). Historical numbers are preserved unchanged.
+>
+> **F2 baseline correction:** the historical F2 assessment below used `3885cc8`. The true pre-F2 base is `addd13a`, which is after the F1 SSE merge `645d755`. The final rerun uses `addd13a`; the historical F2 numbers in §1–§5 are **not comparable** to the final F2 row. See the final report’s freeze metadata.
+
 > Date: 2026-11-28. Frozen bases: Cargo `3885cc8` (2021-03), `e9143b1` (2022-07); Petclinic REST `170046b4` (2018). All A/B work used plain trees without `.git`; A never saw feature text/PRs, B never saw PR diffs/discussion. Evaluators were separate contexts.
 
 ## 1. Setup
