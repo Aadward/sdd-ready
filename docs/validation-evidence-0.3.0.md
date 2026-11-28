@@ -171,7 +171,7 @@ A separate A-only copy was made at `validation-09\audit\tree` (feature reports e
 - The one partial claim is **A-17** (`GLOSSARY.md:36`, CallMonitor): its semantics are supported, but `util/CallMonitoringAspect.java` is outside GLOSSARY's declared sources.
 - The two unverifiable claims are A-02 (skill-policy boundary, not a project fact) and A-40 (historical draft-check result with no raw log). Neither is a project-code gap.
 - A separate targeted scan of every backticked code anchor found **6 anchor/source mismatches** across 2 docs: `PROJECT.md:30` (`util/ApplicationSwaggerConfig.java`), `PROJECT.md:55` (`model/Owner.java`), and `GLOSSARY.md:25/26/36/37` (`service/ClinicService.java`, `service/ClinicServiceImpl.java`, `util/CallMonitoringAspect.java`, `util/ApplicationSwaggerConfig.java`). These are freshness/provenance gaps, not semantic errors; G-01–G-06 in the raw report.
-- No unsupported or stale claim was found. No doc was edited.
+- No unsupported or stale claim was found. No doc was edited. All 40 claims were checked for confidence: the reconstructed ADRs are labeled `inferred`, and no sample inference is presented as a decided fact.
 
 The full 40-row table, per-claim notes, gap table, and raw anchor evidence are in `validation-09\audit\audit-report.md`, `claims-anchors.json`, `provenance-scan.json`, and `audit-findings.json`.
 
