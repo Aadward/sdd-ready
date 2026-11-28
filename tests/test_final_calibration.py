@@ -63,6 +63,16 @@ class FinalCalibrationReportTest(unittest.TestCase):
         core = core.split("## 4. F4 extra security sample", 1)[0]
         self.assertNotIn("| F4 |", core, msg="F4 leaked into the F1-F3 core table")
 
+    def test_skill_sha_is_a_full_sha256(self) -> None:
+        match = re.search(r"\| `SKILL\.md` SHA-256 \| `([0-9a-f]+)` \|", self.text)
+        self.assertIsNotNone(match, msg="missing `SKILL.md` SHA-256 row")
+        assert match is not None
+        self.assertEqual(
+            len(match.group(1)),
+            64,
+            msg="`SKILL.md` SHA-256 must be 64 hex characters",
+        )
+
     def test_zero_false_ready_and_f1_recall_shortfall_are_explicit(self) -> None:
         for expected in (
             "0 false READY",

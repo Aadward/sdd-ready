@@ -1,0 +1,40 @@
+{
+  "description": "Optional/mergeable docs may zero-match in feature-report provenance; non-optional sources still hard-error; a legitimate NOT_READY report with Verification=1 and no test source still passes.",
+  "cases": [
+    {
+      "id": "check-json-optional-sources",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 1,
+            "json": {
+              "assertions": [
+                {
+                  "path": ["errors"],
+                  "op": "length_equals",
+                  "value": 1
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/required-doc-missing/READINESS.md: missing source: sdd.sources pattern matches no files: `docs/MISSING.md`"
+                },
+                {
+                  "path": ["warnings"],
+                  "op": "contains",
+                  "value": "docs/ARCHITECTURE.md: optional doc missing"
+                },
+                {
+                  "path": ["warnings"],
+                  "op": "contains",
+                  "value": "docs/DECISIONS.md: optional doc missing"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

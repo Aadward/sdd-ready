@@ -6,7 +6,7 @@ import glob
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, List, Sequence, Set
+from typing import Dict, List, Optional, Sequence, Set
 
 from sdd_ready_lib.constants import (
     DOMAIN_DIR,
@@ -14,10 +14,11 @@ from sdd_ready_lib.constants import (
     EVIDENCE_EXCLUDE,
     FEATURES_DIR,
     MANIFEST_REL,
+    OPTIONAL_DOCS,
 )
 from sdd_ready_lib.fsutil import git_head, is_skipped, read_text, sha256_file
 from sdd_ready_lib.frontmatter import sdd_meta
-from sdd_ready_lib.output import EXIT_OK, EXIT_USAGE, eprint, print_json
+from sdd_ready_lib.output import EXIT_OK, EXIT_USAGE, print_json, resolve_cli_root
 
 
 def expand_sources(root: Path, patterns: Sequence[str]) -> Dict[str, List[str]]:
@@ -48,6 +49,46 @@ def expand_sources(root: Path, patterns: Sequence[str]) -> Dict[str, List[str]]:
             include.update(matched)
     files = sorted(include - exclude)
     return {"files": files}
+
+
+def expand_source_files(root: Path, patterns: Sequence[str]) -> List[str]:
+    """Return the sorted relative files matched by *patterns*."""
+    return expand_sources(root, patterns)["files"]
+
+
+def source_pattern_issue(pattern: str) -> Optional[str]:
+    """Return a diagnostic for an empty or unresolved source pattern."""
+    if not pattern:
+        return "empty sdd.sources pattern"
+    if "<" in pattern or ">" in pattern:
+        return f"unresolved placeholder in sdd.sources: `{pattern}`"
+    return None
+
+
+def optional_source_pattern(pattern: str) -> bool:
+    """Return true when *pattern* names a documented optional/mergeable doc."""
+    normalized = pattern.strip().replace("\\", "/")
+    if normalized.startswith("./"):
+        normalized = normalized[2:]
+    return normalized in OPTIONAL_DOCS
+
+
+def resolve_source_pattern(
+    root: Path, pattern: str, *, allow_optional: bool = False
+) -> Optional[List[str]]:
+    """Resolve one source pattern.
+
+    Returns the matched files, ``[]`` when an alternative layout or an optional
+    document explains the zero match, and ``None`` when the source is missing.
+    """
+    files = expand_source_files(root, [pattern])
+    if files:
+        return files
+    if domain_layout_alternative(root, pattern):
+        return []
+    if allow_optional and optional_source_pattern(pattern):
+        return []
+    return None
 
 
 def domain_layout_alternative(root: Path, pattern: str) -> bool:
@@ -88,7 +129,7 @@ def build_manifest(root: Path) -> Dict[str, object]:
         if not isinstance(sources, list):
             continue
         source_patterns = [str(item) for item in sources]
-        files = expand_sources(root, source_patterns)["files"]
+        files = expand_source_files(root, source_patterns)
         hashes = {}
         for file_rel in files:
             digest = sha256_file(root / file_rel)
@@ -166,9 +207,8 @@ def compare_manifest(root: Path, current: Dict[str, object]) -> Dict[str, object
 
 
 def cmd_manifest(args: argparse.Namespace) -> int:
-    root = Path(args.root).resolve()
-    if not root.is_dir():
-        eprint(f"Not a directory: {root}")
+    root = resolve_cli_root(args.root)
+    if root is None:
         return EXIT_USAGE
     manifest = build_manifest(root)
     comparison = compare_manifest(root, manifest)

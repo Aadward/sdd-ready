@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import ast
 import os
+import re
 import subprocess
 import sys
 import unittest
@@ -16,9 +17,12 @@ from typing import Set
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = REPO_ROOT / "sdd-ready" / "scripts"
+LIB_DIR = SCRIPTS_DIR / "sdd_ready_lib"
 HELPER = SCRIPTS_DIR / "sdd_ready.py"
+ADR = REPO_ROOT / "docs" / "adr" / "0001-helper-cli-modules.md"
 CLEAN_FIXTURE = Path(__file__).resolve().parent / "fixtures" / "clean"
 TIMEOUT_SECONDS = 60
+MODULE_LINE_BUDGET = 300
 
 # Deliberately curated for Python 3.9, which has no sys.stdlib_module_names.
 # Adding a new runtime import must update this list in review.
@@ -121,6 +125,49 @@ class StdlibOnlyTest(unittest.TestCase):
             if isinstance(node, ast.ImportFrom) and node.module:
                 modules.add(node.module)
         self.assertIn("sdd_ready_lib.cli", modules)
+
+
+class ModuleBudgetTest(unittest.TestCase):
+    """The module split stays real and the ADR records the current sizes."""
+
+    def test_every_helper_module_is_under_300_physical_lines(self) -> None:
+        modules = sorted(LIB_DIR.glob("*.py"))
+        self.assertTrue(modules, f"no modules under {LIB_DIR}")
+        for path in modules:
+            with self.subTest(module=path.name):
+                line_count = len(path.read_text(encoding="utf-8").splitlines())
+                self.assertLessEqual(
+                    line_count,
+                    MODULE_LINE_BUDGET,
+                    f"{path.name} is {line_count} physical lines; split it instead of raising the budget",
+                )
+
+    def test_adr_records_the_current_module_sizes(self) -> None:
+        sizes = {
+            path.name: len(path.read_text(encoding="utf-8").splitlines())
+            for path in LIB_DIR.glob("*.py")
+        }
+        largest_name, largest_size = max(sizes.items(), key=lambda item: item[1])
+        total = sum(sizes.values())
+        adr = ADR.read_text(encoding="utf-8")
+
+        largest = re.search(
+            r"largest\s+module\s+is\s+`([^`]+)`\s+at\s+(\d+)\s+lines", adr
+        )
+        self.assertIsNotNone(largest, msg="ADR must state the largest module and its line count")
+        assert largest is not None
+        self.assertEqual(largest.group(1), largest_name)
+        self.assertEqual(int(largest.group(2)), largest_size)
+
+        recorded_total = re.search(r"package totals ([\d,]+) physical lines", adr)
+        self.assertIsNotNone(recorded_total, msg="ADR must state the package total")
+        assert recorded_total is not None
+        self.assertEqual(int(recorded_total.group(1).replace(",", "")), total)
+
+        recorded_modules = re.search(r"across (\d+) modules", adr)
+        self.assertIsNotNone(recorded_modules, msg="ADR must state the module count")
+        assert recorded_modules is not None
+        self.assertEqual(int(recorded_modules.group(1)), len(sizes))
 
 
 class NoNetworkRuntimeTest(unittest.TestCase):

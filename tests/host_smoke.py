@@ -110,7 +110,10 @@ def claude_smoke() -> int:
         if "Validation passed" not in output:
             print("FAIL: Claude Code did not report a passing skill validation")
             return 1
-        print("PASS: Claude Code loaded and validated the skill package")
+        print(
+            "PASS: Claude Code validated the skill package with the offline "
+            "plugin validator (no model call)"
+        )
         return 0
 
 

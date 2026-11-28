@@ -305,14 +305,18 @@ class InstalledCopyTest(unittest.TestCase):
 class PackageLinksTest(unittest.TestCase):
     def test_relative_markdown_links_stay_inside_the_installed_package(self) -> None:
         package_root = SKILL_DIR.resolve()
-        for name in ("SKILL.md", "README.md"):
-            document = SKILL_DIR / name
+        documents = sorted(SKILL_DIR.rglob("*.md"))
+        self.assertTrue(documents, msg="no Markdown documents found in the package")
+        for document in documents:
+            name = document.relative_to(SKILL_DIR).as_posix()
             for target in markdown_link_targets(document.read_text(encoding="utf-8")):
                 if target.startswith(("http://", "https://", "mailto:", "#")):
                     continue
                 if "{" in target or "<" in target:
                     continue
                 path_part = target.split("#", 1)[0]
+                if not path_part:
+                    continue
                 resolved = (document.parent / path_part).resolve()
                 self.assertTrue(
                     resolved.is_relative_to(package_root),

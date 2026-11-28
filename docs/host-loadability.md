@@ -87,9 +87,10 @@ documented in both READMEs, and it reads the same spec-validated `name` and
   update.
 
 A Claude Code print-mode model call was not used as the smoke: the local
-account returned `402 insufficient balance`. The offline plugin validator
-parses and validates the package before any model call, which is the load
-behavior this ticket checks.
+account returned `402 insufficient balance`. **No Claude model-call smoke was
+performed, and none should be cited.** The offline plugin validator parses and
+validates the package before any model call, which is the package-load behavior
+this ticket checks; it does not prove model activation or trigger selection.
 
 ## What the smokes do not cover
 

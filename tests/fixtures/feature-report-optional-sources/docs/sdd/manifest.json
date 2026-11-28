@@ -1,0 +1,150 @@
+{
+  "version": 1,
+  "root": ".",
+  "generated_at": "2026-11-28T10:42:06+00:00",
+  "git_head": "1c43094",
+  "docs": {
+    "docs/DOMAIN.md": {
+      "kind": "domain",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "src/**",
+        "test/**"
+      ],
+      "files": [
+        "src/app.py",
+        "test/test_app.py"
+      ],
+      "hashes": {
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae",
+        "test/test_app.py": "5e43a6e28533f8c5f10f439f565e73079904f2ba0c2853715b9b9ff97e50725a"
+      }
+    },
+    "docs/GLOSSARY.md": {
+      "kind": "glossary",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "src/**",
+        "test/**"
+      ],
+      "files": [
+        "src/app.py",
+        "test/test_app.py"
+      ],
+      "hashes": {
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae",
+        "test/test_app.py": "5e43a6e28533f8c5f10f439f565e73079904f2ba0c2853715b9b9ff97e50725a"
+      }
+    },
+    "docs/INDEX.md": {
+      "kind": "index",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "src/**",
+        "test/**"
+      ],
+      "files": [
+        "src/app.py",
+        "test/test_app.py"
+      ],
+      "hashes": {
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae",
+        "test/test_app.py": "5e43a6e28533f8c5f10f439f565e73079904f2ba0c2853715b9b9ff97e50725a"
+      }
+    },
+    "docs/PROJECT.md": {
+      "kind": "project",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "README.md",
+        "src/**"
+      ],
+      "files": [
+        "README.md",
+        "src/app.py"
+      ],
+      "hashes": {
+        "README.md": "f73ae16c130033c93a529d3a9abaa87de38d0d5f85bbaa842b9cf92175f42731",
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae"
+      }
+    },
+    "docs/QUALITY.md": {
+      "kind": "quality",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "test/**",
+        "src/**"
+      ],
+      "files": [
+        "src/app.py",
+        "test/test_app.py"
+      ],
+      "hashes": {
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae",
+        "test/test_app.py": "5e43a6e28533f8c5f10f439f565e73079904f2ba0c2853715b9b9ff97e50725a"
+      }
+    },
+    "docs/sdd/AUTONOMY.md": {
+      "kind": "autonomy",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "docs/PROJECT.md"
+      ],
+      "files": [
+        "docs/PROJECT.md"
+      ],
+      "hashes": {
+        "docs/PROJECT.md": "0f3db8e781a4ec6ad6f817fca292053ca2410c556a2f5938f2634bd096b42bcd"
+      }
+    },
+    "docs/sdd/READINESS.md": {
+      "kind": "readiness",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "docs/PROJECT.md",
+        "docs/GLOSSARY.md",
+        "docs/QUALITY.md",
+        "src/**",
+        "test/**"
+      ],
+      "files": [
+        "docs/GLOSSARY.md",
+        "docs/PROJECT.md",
+        "docs/QUALITY.md",
+        "src/app.py",
+        "test/test_app.py"
+      ],
+      "hashes": {
+        "docs/GLOSSARY.md": "31e6b9dde41a52d68f0dcada90d6b30c64060198f4f1a0b89ccdac88f5e52ecd",
+        "docs/PROJECT.md": "0f3db8e781a4ec6ad6f817fca292053ca2410c556a2f5938f2634bd096b42bcd",
+        "docs/QUALITY.md": "69384741f3ad6621f88dc1921b78842e4c357cea4b4db65ee0f76a3faaa05e7c",
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae",
+        "test/test_app.py": "5e43a6e28533f8c5f10f439f565e73079904f2ba0c2853715b9b9ff97e50725a"
+      }
+    },
+    "docs/sdd/UNKNOWNS.md": {
+      "kind": "unknowns",
+      "scope": "global",
+      "verified": "2026-01-15",
+      "sources": [
+        "docs/PROJECT.md",
+        "src/**"
+      ],
+      "files": [
+        "docs/PROJECT.md",
+        "src/app.py"
+      ],
+      "hashes": {
+        "docs/PROJECT.md": "0f3db8e781a4ec6ad6f817fca292053ca2410c556a2f5938f2634bd096b42bcd",
+        "src/app.py": "b8f2162b083e15a6547af03386cf29144d454e028e21da73d1973b19062f8cae"
+      }
+    }
+  }
+}

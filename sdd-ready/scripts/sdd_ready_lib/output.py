@@ -3,7 +3,8 @@ from __future__ import annotations
 
 import json
 import sys
-from typing import Any
+from pathlib import Path
+from typing import Any, Optional
 
 EXIT_OK = 0
 EXIT_FAIL = 1
@@ -17,6 +18,15 @@ except Exception:
 
 def eprint(*args: object) -> None:
     print(*args, file=sys.stderr)
+
+
+def resolve_cli_root(raw: str) -> Optional[Path]:
+    """Resolve ``--root`` and emit the shared diagnostic when it is invalid."""
+    root = Path(raw).resolve()
+    if root.is_dir():
+        return root
+    eprint(f"Not a directory: {root}")
+    return None
 
 
 def print_json(document: Any) -> None:

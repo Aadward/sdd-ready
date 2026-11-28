@@ -43,7 +43,7 @@ Do not ask a question that code/tests/docs can answer. Do not ask a question who
 - Impact: high
 - Reversibility: hard
 - Blocking: no
-- Searched: `src/main/java/.../RefundPolicy.java`, `RefundPolicyTest.java`, `docs/`
+- Searched: `src/.../refund_policy.<ext>`, `tests/.../test_refund_policy.<ext>`, `docs/`
 - Why insufficient: code only shows manual approval; no policy doc; two README statements conflict.
 - Decision needed: auto-deny, auto-approve, or keep manual approval?
 - Options:

@@ -11,7 +11,7 @@ from typing import Dict, Iterable, List, Optional, Set, Tuple
 from sdd_ready_lib.constants import LANG_BY_EXT, MANIFEST_FILES
 from sdd_ready_lib.fsutil import git_head, is_skipped, iter_files, read_text
 from sdd_ready_lib.java_inventory import detect_java
-from sdd_ready_lib.output import EXIT_OK, EXIT_USAGE, eprint, print_json
+from sdd_ready_lib.output import EXIT_OK, EXIT_USAGE, print_json, resolve_cli_root
 
 
 def detect_languages(files: Iterable[Path]) -> List[Tuple[str, int]]:
@@ -133,9 +133,8 @@ def entry_candidates(root: Path) -> List[str]:
 
 
 def cmd_inventory(args: argparse.Namespace) -> int:
-    root = Path(args.root).resolve()
-    if not root.is_dir():
-        eprint(f"Not a directory: {root}")
+    root = resolve_cli_root(args.root)
+    if root is None:
         return EXIT_USAGE
     files = iter_files(root, args.max_files)
     langs = detect_languages(files)
@@ -160,7 +159,7 @@ def cmd_inventory(args: argparse.Namespace) -> int:
         openspec = "openspec/config.yaml (2.x)"
     elif (root / "openspec" / "project.md").exists():
         openspec = "openspec/project.md (1.x)"
-    java = detect_java(root)
+    java = detect_java(root, args.max_files)
 
     result = {
         "root": str(root),

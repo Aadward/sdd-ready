@@ -13,8 +13,8 @@ from sdd_ready_lib.constants import JAVA_BUILD_FILES, JAVA_WRAPPERS
 from sdd_ready_lib.fsutil import iter_files, read_text
 
 
-def detect_java(root: Path) -> Optional[Dict[str, object]]:
-    all_files = iter_files(root, 20000)
+def detect_java(root: Path, max_files: int = 20000) -> Optional[Dict[str, object]]:
+    all_files = iter_files(root, max_files)
     build_files: List[str] = [name for name in JAVA_BUILD_FILES if (root / name).is_file()]
     for path in all_files:
         if path.name in JAVA_BUILD_FILES and path.parent != root:

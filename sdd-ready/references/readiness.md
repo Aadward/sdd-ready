@@ -165,7 +165,7 @@ Level: L2 (Contextual)
 | Product | 2 | PROJECT.md | non-goals thin |
 | Domain | 2 | domain/billing.md, 12 BRs | 3 BRs lack tests |
 | Architecture & technical | 1 | AGENTS map | no container view |
-| Verification | 2 | QUALITY.md, `mvnw test` | — |
+| Verification | 2 | QUALITY.md, documented test command | — |
 | Retrieval & freshness | 2 | INDEX.md | 2 anchors need re-check |
 | Decision & autonomy | 1 | AGENTS.md | no AUTONOMY.md |
 

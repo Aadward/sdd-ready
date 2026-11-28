@@ -22,11 +22,15 @@
 | Source branch label | `integration` at `21fab9d` |
 | Frozen at | 2026-11-28T17:25:11+08:00 (2026-11-28T09:25:11Z) |
 | Files / bytes | 38 / 196,251 |
-| `SKILL.md` SHA-256 | `e63a830ae962a64ce8b86f5035d49a0f24e2bd66ce616bdeae6d8edc2c63` |
+| `SKILL.md` SHA-256 | `e63a830ae962a64ce8b86f5035d49a0f24e2bd66ce616bdea6e0466d8edc2c63` |
 | `references/feature-readiness.md` SHA-256 | `a60f0c4b84732b4d3337f558f0078bf6b2d25a52ab6c0267b249822286d91e22` |
 | `assets/templates/FEATURE_READINESS.md` SHA-256 | `42f7e98f38f50d8995a127efdc61bcc0adaeab64577565bbf5940e48c9a4e6fb` |
 | Version check | `python -B freeze/skill/scripts/sdd_ready.py --version` → `0.3.0` |
 | Hash method | SHA-256 over sorted `<relpath>\t<file_sha256>` lines (UTF-8, LF, trailing LF); excludes `__pycache__/`, `.git/`, `*.pyc` |
+
+The `freeze/skill.json` `key_files.SKILL.md` value is a 60-hex transcription, so it
+cannot be a SHA-256. The table records the full 64-hex digest recomputed from the
+frozen `SKILL.md`.
 
 The frozen copy is under `E:\Temp\opencode\sdd-ready-worktrees\final-0.3.0\freeze\skill`.
 No file under that copy was edited during the rerun.

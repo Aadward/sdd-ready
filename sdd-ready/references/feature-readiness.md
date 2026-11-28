@@ -72,7 +72,7 @@ Evidence rule:
 
 Verification evidence rule:
 
-- `mvnw -DskipTests package` / `gradlew build -x test` proves compile + package only; it is **not** behavior verification.
+- A compile/package command (for example, the build command recorded in `AGENTS.md`) proves compile + package only; it is **not** behavior verification.
 - If the full test suite was not run, Verification is at most 1 and the report must say `UNVERIFIED`; do not write “tests pass”.
 - An **observed smoke path** (command + environment + result, e.g. HTTP 204 then an SSE update) is evidence for the path it exercised; do not extrapolate it to untested transports, failure modes, or environments. A reproducible manual acceptance run counts for the path it actually exercised if the steps, environment, observer, date, and result are recorded.
 - UI/batch/JMS paths without automated tests need a documented and executed acceptance path or a gap. If A recorded only a command list and no run, treat it as a gap, not as verified evidence.
@@ -185,8 +185,8 @@ sdd:
     - docs/ARCHITECTURE.md
     - docs/QUALITY.md
     - docs/INDEX.md
-    - src/main/java/com/acme/billing/**
-    - src/test/java/com/acme/billing/**
+    - src/**
+    - tests/**
   verified: 2026-11-28
   baseline: <git-commit>
 ---
@@ -203,9 +203,9 @@ sdd:
 | Dimension | Score (0–2) | Evidence |
 |---|---|---|
 | Requirement clarity | 2 | feature text + PROJECT.md |
-| Domain context | 2 | domain/billing.md, RefundPolicy.java, RefundPolicyTest.java |
+| Domain context | 2 | domain/billing.md, code + test anchors |
 | Technical context | 1 | ARCHITECTURE.md, no payment boundary |
-| Verification context | 2 | QUALITY.md, `mvnw test` |
+| Verification context | 2 | QUALITY.md, documented test command |
 | Decision completeness | 1 | Q-004 open, non-blocking |
 
 ## Assumptions
@@ -239,7 +239,7 @@ A feature report is a structural contract, not free-form notes. `check` treats t
 - `## Scores` with exactly the five dimensions (Requirement clarity, Domain context, Technical context, Verification context, Decision completeness), each score exactly `0`, `1`, or `2`, and a non-empty Evidence cell.
 - `## Assumptions` with headers `ID | Assumption | Impact | How verified`. Header order is free; columns are matched by name.
 - `## Gaps` with headers `ID | Missing | Target doc | Why needed | Blocking? | Suggested question/source`. Header order is free.
-- `sdd.sources` must resolve. Every pattern needs at least one match, and at least one match must be a code file (Markdown does not count; SQL does).
+- `sdd.sources` must resolve. Every pattern needs at least one match, except the optional/mergeable `docs/ARCHITECTURE.md` and `docs/DECISIONS.md`, which may zero-match when their content lives elsewhere. At least one match must be a code file (Markdown does not count; SQL does).
 - A `## Contract-change gate` or `## Security-change gate` heading makes that gate applicable: every required row and every decision/status/evidence cell must be filled. To mark a gate not applicable, omit its heading instead of leaving an empty table.
 - Ordinary table cells reject only empty values, `<...>` placeholders, and TODO/TBD. Do not treat `/`, `|`, `N/A`, or file paths as placeholders.
 
@@ -249,10 +249,10 @@ A feature report is a structural contract, not free-form notes. `check` treats t
 
 Feature reports record what B concluded at `Assessed at`/`baseline`; they are not living documents.
 
-- `check` re-expands every `sdd.sources` pattern. A deleted or moved source root is a `missing source: sdd.sources pattern matches no files` error.
+- `check` re-expands every `sdd.sources` pattern. A deleted or moved non-optional source root is a `missing source: sdd.sources pattern matches no files` error; the optional `docs/ARCHITECTURE.md` and `docs/DECISIONS.md` paths may zero-match.
 - `check` does not hash feature-report sources. A code or test file whose content changed after the assessment does not make the report stale and produces no "refresh needed" warning.
 - Feature reports stay outside `docs/sdd/manifest.json`; the manifest continues to exclude `docs/sdd/features/`. Compare a report's `Assessed at`/`baseline` with the current tree when deciding whether to re-assess.
-- If Verification context is `2` but no cited source is a test file, `check` emits a warning, not an error. This keeps a legitimate `NOT_READY` report valid in a repository without tests.
+- If Verification context is `2` but no cited source is a test file, `check` rejects the report with a hard error: a score of `2` claims verified test evidence. A legitimate `NOT_READY` report in a repository without tests scores Verification at most `1` and records the missing test path as a gap; the verdict remains valid.
 
 ## What B must not do
 
