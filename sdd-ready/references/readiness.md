@@ -2,6 +2,17 @@
 
 Two different readiness questions. Do not merge them.
 
+## Contents
+
+- [A. Project readiness (6 dimensions, 0-2)](#a-project-readiness-6-dimensions-02)
+  - [Levels](#levels)
+  - [Context layouts](#context-layouts)
+    - [Layout A — one index with per-context H2 sections](#layout-a-one-index-with-per-context-h2-sections)
+    - [Layout B — one report per context](#layout-b-one-report-per-context)
+  - [Report shape for one context](#report-shape-for-one-context)
+  - [Scoring tips](#scoring-tips)
+- [B. Feature readiness (5 dimensions, 0-2)](#b-feature-readiness-5-dimensions-02)
+
 ## A. Project readiness (6 dimensions, 0–2)
 
 | Dimension | 0 | 1 | 2 |

@@ -2,6 +2,19 @@
 
 Refresh updates the project context layer. It does not generate SDD artifacts, implement code, or create PRs. B's readiness reports are inputs the user may act on; A does not parse them automatically.
 
+## Contents
+
+- [Triggers](#triggers)
+- [Scope and focus](#scope-and-focus)
+- [1. Detect changes](#1-detect-changes)
+- [2. Map to documents](#2-map-to-documents)
+- [3. Refresh only affected sections](#3-refresh-only-affected-sections)
+- [4. Ownership](#4-ownership)
+- [5. Checks](#5-checks)
+- [6. Idempotency](#6-idempotency)
+- [7. No-op](#7-no-op)
+- [Refresh log format](#refresh-log-format)
+
 ## Triggers
 
 - After a merge (default).

@@ -4,6 +4,26 @@ A. Project readiness writes these documents. B. Feature readiness only reads the
 
 Every document must answer a question that code and tests cannot answer quickly. If an agent can answer it in under a minute by reading code, do not write it.
 
+## Contents
+
+- [Document set](#document-set)
+- [Evidence and confidence](#evidence-and-confidence)
+- [IDs](#ids)
+- [Frontmatter and freshness](#frontmatter-and-freshness)
+- [Document rules](#document-rules)
+  - [AGENTS.md](#agentsmd)
+  - [PROJECT.md](#projectmd)
+  - [DOMAIN.md or domain/context.md](#domainmd-domaincontextmd)
+  - [ARCHITECTURE.md](#architecturemd)
+  - [GLOSSARY.md](#glossarymd)
+  - [DECISIONS.md](#decisionsmd)
+  - [QUALITY.md](#qualitymd)
+  - [INDEX.md](#indexmd)
+  - [UNKNOWNS.md](#unknownsmd)
+  - [AUTONOMY.md](#autonomymd)
+  - [READINESS.md](#readinessmd)
+- [Anti-patterns](#anti-patterns)
+
 ## Document set
 
 | Document | Question it answers | Must contain | Must not contain | Budget |

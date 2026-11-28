@@ -2,6 +2,21 @@
 
 `sdd-ready` has two capabilities: **A. Project readiness** and **B. Feature readiness**. Use this file for phase checklists and stop conditions; keep `SKILL.md` as the entry point.
 
+## Contents
+
+- [A. Bootstrap](#a-bootstrap)
+  - [Phase 0 — Detect and scope](#phase-0-detect-and-scope)
+  - [Phase 1 — Inventory](#phase-1-inventory)
+  - [Phase 2 — Harvest evidence](#phase-2-harvest-evidence)
+  - [Phase 3 — Draft before asking](#phase-3-draft-before-asking)
+  - [Phase 4 — Ask only residual gaps](#phase-4-ask-only-residual-gaps)
+  - [Phase 5 — Write and merge](#phase-5-write-and-merge)
+  - [Phase 6 — Validate and hand off](#phase-6-validate-and-hand-off)
+- [A. Refresh](#a-refresh)
+- [A. Audit](#a-audit)
+- [B. Assess](#b-assess)
+- [Stop conditions](#stop-conditions)
+
 ## A. Bootstrap
 
 ### Phase 0 — Detect and scope
