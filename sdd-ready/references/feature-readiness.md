@@ -11,7 +11,9 @@ B does not produce those artifacts. It only assesses and reports gaps.
 - Optional: `--context <name>` to override routing.
 - Project context: `AGENTS.md`, `PROJECT`, domain docs, `ARCHITECTURE`, `GLOSSARY`, `DECISIONS`, `QUALITY`, `INDEX`.
 
-Do not require OpenSpec or any other framework.
+B is framework-agnostic; OpenSpec is an A-only adapter. See [What B must not do](#what-b-must-not-do) for the single boundary rule.
+
+The feature text is the input. A `REQUEST.md` is optional; cite it in `sdd.sources` only when the file exists and the user supplied it.
 
 ## Non-interactive
 
@@ -235,6 +237,7 @@ Feature reports record what B concluded at `Assessed at`/`baseline`; they are no
 
 ## What B must not do
 
+- Never name, require, or recommend OpenSpec or any other SDD framework, even as an optional adapter. OpenSpec is A-only (`openspec-adapter.md`).
 - Write requirements/spec/design/tasks/proposal/OpenSpec artifacts.
 - Modify project docs or `UNKNOWNS.md`.
 - Ask the user questions or wait for answers.

@@ -13,6 +13,7 @@ from sdd_ready_lib.constants import (
     PLACEHOLDER_RE,
     REQUIRED_DOCS,
     SOFT_SECRETS,
+    UNKNOWNS_OPEN_BUDGET,
 )
 from sdd_ready_lib.evidence import build_manifest, compare_manifest, expand_sources
 from sdd_ready_lib.feature_reports import check_feature_reports
@@ -161,8 +162,11 @@ def cmd_check(args: argparse.Namespace) -> int:
                 errors.extend(unknown_warnings)
             else:
                 warnings.extend(unknown_warnings)
-            if open_count > 30:
-                warnings.append(f"{rel}: {open_count} open questions (budget 30; archive resolved entries)")
+            if open_count > UNKNOWNS_OPEN_BUDGET:
+                warnings.append(
+                    f"{rel}: {open_count} open questions "
+                    f"(budget {UNKNOWNS_OPEN_BUDGET}; archive resolved entries)"
+                )
 
     readiness_errors, readiness_warnings = validate_readiness(root)
     errors.extend(readiness_errors)

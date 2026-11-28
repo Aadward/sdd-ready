@@ -3,7 +3,8 @@
 > **已被收敛版本取代。** 最终共识见 [`docs/design-final.md`](design-final.md)。本文保留为早期分析与推理记录；其中关于 PR-only、B 生成 SDD 工件、OpenSpec 作为核心依赖的部分不再适用。
 >
 > 分析对象：以 OpenSpec 为暂定工作流，构建一个低环境依赖的 `sdd-ready` SKILL，使仓库具备让 Agent 从 feature 自主走到 PR 的上下文基础。你说的 `open-spec` 我按 Fission-AI/OpenSpec 2.x 理解；如果指别的工具，适配层可替换。
-> 交付物：本文是设计分析；可运行的 v0.2 scaffold 在 [`sdd-ready/`](../sdd-ready/SKILL.md)；最终共识在 [`docs/design-final.md`](design-final.md)；主源研究在 [`docs/research/sdd-ready-primary-sources.md`](research/sdd-ready-primary-sources.md)。
+> **历史文档。** 本文是 v0.2 时期的设计分析；当前安装的 skill 版本是 **0.3.0**，以 [`sdd-ready/SKILL.md`](../sdd-ready/SKILL.md)、[`sdd-ready/references/`](../sdd-ready/references/) 和 [`sdd-ready/scripts/sdd_ready_lib/`](../sdd-ready/scripts/sdd_ready_lib/) 为准。
+> 交付物：可运行的 v0.2 scaffold 在 [`sdd-ready/`](../sdd-ready/SKILL.md)；最终共识在 [`docs/design-final.md`](design-final.md)；主源研究在 [`docs/research/sdd-ready-primary-sources.md`](research/sdd-ready-primary-sources.md)。
 > 结论口径：严格区分“事实 / 推断 / 假设 / 决策”，不把“零人类介入”当作无条件目标。
 
 ---

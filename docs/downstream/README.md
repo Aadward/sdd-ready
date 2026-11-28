@@ -1,5 +1,7 @@
 # Downstream backlog (outside the installable `sdd-ready` skill)
 
+Current skill version: **0.3.0**. This backlog is not part of the installable package.
+
 These artifacts live at the repository's `docs/downstream/` level, **not** inside `sdd-ready/`, so installing the skill never ships PR or review material. They are intentionally **not** referenced by `SKILL.md` or the current A/B workflow:
 
 - `review-packet.md` — PR review packet and independent implementation verifier.

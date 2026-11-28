@@ -21,6 +21,16 @@ smoke plus copied-skill run. `test_script_hygiene.py` proves the helper imports
 only the standard library and that `inventory`, `check`, and `manifest` run
 with network audit events blocked.
 
+`test_docs_consistency.py` is the executable single-source-of-truth contract
+for the active documentation: UNKNOWNS capacity (30 open / 160 lines), AUTONOMY
+ownership, B's framework boundary, optional REQUEST provenance, version
+references, the L3 ARCHITECTURE/DECISIONS and zero-false-READY rules, refresh
+question defaults, size budgets, and template placeholders. It scans an
+explicit allowlist of active skill/reference/template/README files. Historical
+design docs, changelogs, pilot/calibration reports, and `tests/fixtures/**` are
+excluded because they intentionally preserve old values; the historical design
+docs are checked only for an explicit `0.3.0` banner.
+
 ## Host loadability
 
 `test_skill_package.py` covers the installable package: copied-package

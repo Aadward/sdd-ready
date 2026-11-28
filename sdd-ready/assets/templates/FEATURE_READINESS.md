@@ -17,10 +17,12 @@ sdd:
 
 # Feature Readiness: <feature>
 
-- Verdict: <READY|READY_WITH_ASSUMPTIONS|NOT_READY>
+- Verdict: <verdict>
 - Contexts: 
 - Scope/non-goal check: <none / conflicts with PROJECT.md ...>
 - Assessed at: <commit/date>
+
+Use exactly one of `READY`, `READY_WITH_ASSUMPTIONS`, or `NOT_READY`; a menu such as `READY / NOT_READY` is invalid.
 
 ## Scores
 

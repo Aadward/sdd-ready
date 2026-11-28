@@ -52,7 +52,12 @@ REQUIRED_DOCS = [
     "docs/sdd/READINESS.md",
 ]
 
+# ARCHITECTURE and DECISIONS are optional files: L3 requires their content, but
+# a repo may merge them into AGENTS.md or a single decisions file. check() warns
+# when they are absent; the warning is intentional.
 OPTIONAL_DOCS = ["docs/ARCHITECTURE.md", "docs/DECISIONS.md"]
+
+UNKNOWNS_OPEN_BUDGET = 30
 
 BUDGETS = {
     "AGENTS.md": 150,

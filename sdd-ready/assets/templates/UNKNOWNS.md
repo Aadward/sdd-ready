@@ -15,7 +15,7 @@ sdd:
 
 # Unknowns
 
-<!-- Human inbox. One decision per entry. Keep ≤100 open. -->
+<!-- Human inbox. One decision per entry. Keep ≤30 open / ≤160 lines; archive resolved entries. -->
 
 ## Open
 

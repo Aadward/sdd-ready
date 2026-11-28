@@ -56,7 +56,7 @@ Rules:
 ### Phase 4 — Ask only residual gaps
 
 - Classify each unknown: inferable / conventional / assumable / must ask / human-only.
-- Ask at most 5 must-ask questions, ranked by impact × blocking.
+- Ask at most 5 must-ask questions, ranked by impact × blocking. Refresh defaults to writing non-blocking gaps to `UNKNOWNS.md`; only blocking/high-impact questions interrupt.
 - Each question: what was searched, why evidence is insufficient, options, recommendation, default, impact, reversibility.
 - If no structured question tool, write to `UNKNOWNS.md` and continue with defaults.
 - Stop before guessing on irreversible/security items.
