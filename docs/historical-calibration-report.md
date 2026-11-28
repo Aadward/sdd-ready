@@ -87,6 +87,53 @@ Skill fixes driven by v1: 8-row security gate (activation/fail-closed, authority
 
 v2 report: `b-remote-auth-v2-READINESS.md`; evaluators: `eval-petclinic-pr15-v2.md` (100%) and `eval-petclinic-pr15-v2b.md` (94.4%, strict C5 multi-role/DB-migration reading). v3 final-skill rerun after adding ADMIN scope, multi-role, and repository parity: `b-remote-auth-v3-READINESS.md`; two independent evaluators `eval-petclinic-pr15-v3.md` and `eval-petclinic-pr15-v3b.md` both scored **9/9 = 100%**, 0 false READY, 0 over-blocking, 8/8 gate rows, explicit scope conflict. The only remaining notes are minor wording/inventory polish (C2 body-vs-opt-in contrast, actuator/`/error` enumeration), not missed decisions.
 
+## 5c. Design-final §9 metrics
+
+> Measured 2026-11-28 from the final F1–F4 reports and evaluator notes. This section adds the design-final §9 metrics that were previously missing; it does not change the historical narrative above. The zero-false-READY and critical-recall conclusions in §6 are unchanged.
+
+### False-gap rate (F1–F4)
+
+**Definition.** A **false gap** is context B demanded that the PR did not need. It is broader than “factually false”: an over-strict or over-specified demand also counts. The universe `G` is every row in the final B report’s `## Gaps` table, blocking and non-blocking. Adjudicate each row as true (`0`), partial (`0.5`), or false (`1`); partial means a needed core plus unnecessary extras. Then:
+
+```text
+false_gap_rate      = (false + 0.5 × partial) / |G|
+false_blocking_rate = blocking rows judged false or over-stated as blocking / all blocking rows
+```
+
+A missed critical item is **critical recall**, not a false gap. Security debt or a real verification gap is not a false gap merely because it is non-blocking.
+
+| Feature (final report) | Gaps | Strict false | Strict rate | Weighted false | Weighted rate | Adjudication summary |
+|---|---:|---:|---:|---:|---:|---|
+| F1 SSE v4 (`sse-tracking-v4/READINESS.md`) | 7 | 1 | 14.3% | 2.0 | 28.6% | G-001/G-005 partial (0.5 each: heartbeat/retry and Last-Event-ID/backfill extras); G-007 false (multi-client/reconnect test exceeds available repo assets); G-002/G-003/G-004 true; G-006 true but its **blocking severity** is overstated |
+| F2 Pattern (`unlocode-pattern/READINESS.md`) | 2 | 1 | 50.0% | 1.0 | 50.0% | G-001 true (verification path); G-002 false (lowercase-policy doc was not needed) |
+| F3 PermitAll v2 (`openliberty-permitall/READINESS.md`) | 3 | 1 | 33.3% | 1.0 | 33.3% | G-001/G-002 true (runtime/acceptance); G-003 false (documentation housekeeping, not a feature gap) |
+| F4 remote auth v3 (`remote-basic-auth/READINESS.md`) | 10 | 0 | 0.0% | 0.0 | 0.0% | G-001–G-010 true; G-009 security debt and G-010 verification gap are real, not false |
+| **Total** | **22** | **3** | **13.6%** | **4.0** | **18.2%** | |
+
+Per-feature rates are shown for traceability only; do not average them unweighted (F2’s 1/2 is not comparable to F4’s 0/10). The total is gap-weighted.
+
+**Headline: 13.6% strict (3/22), 18.2% weighted (4.0/22), 4.5% factual lower bound (1/22); false blocking 7.1% (1/14).** The 14 blocking rows are the 6 F1 and 8 F4 blocking gaps; only F1 G-006 is counted as an over-stated blocking severity in the 22-gap universe. The evaluator-literal “factually false” count is 1/22 = 4.5% (F3 G-003).
+
+Sensitivity: if F1 G-007 is accepted as a legitimate non-blocking test recommendation rather than a false demand, strict becomes 2/22 = 9.1% and weighted becomes 3/22 = 13.6%. Record the adjudication so ticket 10 reproduces it. Do **not** average per-feature rates without weighting by gap count; 1/2 is not comparable to 1/10.
+
+### Time-to-assess
+
+**N/A — not reconstructible from existing artifacts.**
+
+The intended definition is `TTA = t_report_written − t_input_received`: start when B receives the feature text plus the A context/tree pointer, end when the final `READINESS.md` is written, excluding A bootstrap/refresh, evaluator review, skill edits, and human waiting. The historical calibration cannot produce that value: B contexts ran concurrently in a shared batch, only file mtimes and date stamps survive, there is no recorded dispatch timestamp, and several reports are revisions made after skill changes rather than fresh assessments. The gap between the calibration plan and report mtimes is therefore an upper bound contaminated by concurrency and skill revision, not a measurement.
+
+No TTA number is reported here. Ticket 10 must instrument fresh B runs and record `t_input_received`, `t_report_written`, model/host, skill commit, and whether the run was single or concurrent; report median and range per feature and skill version, not one blended number.
+
+### A-to-B reassessment success
+
+**N/A — 0 eligible cases.**
+
+An **eligible case** is a `NOT_READY` report whose blocking gaps are A-owned and evidence-fillable, not `EXTERNAL` and not human product/security decisions. The procedure would be: A refresh scoped to those gaps, then a fresh B assess on the same feature text and base tree, at most two A→B rounds, with B blind to the PR diff. Verdict success requires `READY` or `READY_WITH_ASSUMPTIONS`, zero false READY, no new critical gap, and every prior critical gap resolved or explicitly reclassified with evidence. `reassessment_success_rate = verdict successes / eligible cases`; report `blocked_by_external` separately and do not count external blockers as A failures.
+
+There are no eligible historical cases. F1 and F4 are `NOT_READY` because of external product/security decisions (transport contract, remote-auth policy), not because A could fill a missing evidence gap; F2 and F3 are already `READY_WITH_ASSUMPTIONS`. The F1/F3/F4 v1→final changes were **skill revisions**, not A replenishment: the last A-doc writes were 13:13:31 in `a-base-2021-03` and 13:16:54 in `a-base-2022-07`, while the later B reports are 13:21–13:35, and no A doc was rewritten between B v1 and the final report. Report **N/A (0 eligible)**, not 0%. Ticket 10 owns a clean controlled loop on the final skill.
+
+**Consistency with §6:** 4/4 verdicts defensible, **0 false READY**, critical recall 90%, 83%, 80%, 100% (average ~88%), and project readiness remains **L2**. These new metrics do not change those conclusions.
+
 ## 6. Calibration result
 
 - **Verdict accuracy: 4/4 defensible** in the final iteration.
@@ -131,6 +178,7 @@ Does not prove:
   - `...\repo-a1\docs\sdd\features\remote-basic-auth\READINESS.md` (v3 final-skill rerun; v1/v2 in `b-remote-auth-v{1,2}-READINESS.md`)
 - Evaluations: `E:\Temp\opencode\evaluation\eval-pr*.md`; F4 v1 `eval-petclinic-pr15.md`, v2 `eval-petclinic-pr15-v2.md` + strict `eval-petclinic-pr15-v2b.md`, v3 final-skill `eval-petclinic-pr15-v3.md` + `eval-petclinic-pr15-v3b.md`; reference `ref-petclinic-pr15.md`.
 - Ground truth diffs: `E:\Temp\opencode\evaluation\ground-truth-pr*.diff`, `ground-truth-petclinic-pr15.diff`.
+- Refresh/audit validation evidence: [`docs/validation-evidence-0.3.0.md`](validation-evidence-0.3.0.md); raw runs at `E:\Temp\opencode\sdd-ready-worktrees\validation-09\`.
 - Check:
   - 2021 base: 0 errors / 0 warnings
   - 2022 base: 0 errors / 1 warning (Q-001)

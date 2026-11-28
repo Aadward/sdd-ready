@@ -24,7 +24,8 @@
 ## Evidence
 
 - Cargo report: `docs/pilot-cargo-report.md`
-- Historical calibration: `docs/historical-calibration-report.md`
+- Historical calibration: `docs/historical-calibration-report.md` (design-final §9 metrics in §5c)
+- Refresh/audit evidence: `docs/validation-evidence-0.3.0.md`; raw runs at `E:\Temp\opencode\sdd-ready-worktrees\validation-09\`
 - F4 reference: `E:\Temp\opencode\evaluation\ref-petclinic-pr15.md`
 - F4 v1 evaluation: `E:\Temp\opencode\evaluation\eval-petclinic-pr15.md`
 - F4 v2 evaluation: `E:\Temp\opencode\evaluation\eval-petclinic-pr15-v2.md`

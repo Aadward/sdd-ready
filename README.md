@@ -23,7 +23,8 @@ B is **non-interactive**: it scores 5 dimensions, returns `READY` / `READY_WITH_
 - **`sdd-ready/`** — the Agent Skill (v0.3.0). See [`sdd-ready/README.md`](sdd-ready/README.md).
 - **`docs/design-final.md`** — the historical shared design baseline; read its version banner before treating it as current.
 - **`docs/pilot-cargo-report.md`** — the Cargo Tracker A/B pilot report, audit fixes, and skill changes.
-- **`docs/historical-calibration-report.md`** — 3 historical features on frozen pre-feature trees, evaluator judgments, and false-READY/over-block fixes.
+- **`docs/historical-calibration-report.md`** — 3 historical features on frozen pre-feature trees, evaluator judgments, false-READY/over-block fixes, and the design-final §9 metrics.
+- **`docs/validation-evidence-0.3.0.md`** — refresh and audit proven end to end, with the N/A metric justifications and ticket-10 handoff.
 - **`docs/design.md`** — earlier long-form analysis; some sections are superseded.
 - **`docs/research/`** — primary-source research and Java pilot candidates.
 - **`docs/downstream/`** — PR/review backlog kept outside the installable skill package.
