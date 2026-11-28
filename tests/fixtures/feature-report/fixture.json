@@ -1,0 +1,104 @@
+{
+  "description": "One valid feature readiness report and one invalid menu placeholder.",
+  "cases": [
+    {
+      "id": "check-json-feature",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {"path": ["errors"], "op": "equals", "value": []},
+                {
+                  "path": ["warnings"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/blocked-export/READINESS.md: missing/invalid `- Verdict: <READY|READY_WITH_ASSUMPTIONS|NOT_READY>` (unfilled menus are invalid)"
+                },
+                {
+                  "path": ["warnings"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/blocked-export/READINESS.md: missing `## Scores` section"
+                },
+                {
+                  "path": ["warnings"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/blocked-export/READINESS.md: missing `## Gaps` section"
+                },
+                {
+                  "path": ["warnings"],
+                  "op": "not_contains",
+                  "value": "docs/sdd/features/export-report/READINESS.md"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-human-feature",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}"],
+          "expect": {
+            "returncode": 0,
+            "stdout_contains": [
+              "[WARN] docs/sdd/features/blocked-export/READINESS.md: missing/invalid",
+              "unfilled menus are invalid",
+              "missing `## Scores` section"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-strict-feature",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--strict", "--json"],
+          "expect": {
+            "returncode": 1,
+            "json": {
+              "assertions": [
+                {"path": ["errors"], "op": "equals", "value": []},
+                {
+                  "path": ["warnings"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/blocked-export/READINESS.md: missing/invalid `- Verdict: <READY|READY_WITH_ASSUMPTIONS|NOT_READY>` (unfilled menus are invalid)"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "manifest-excludes-feature-reports",
+      "steps": [
+        {
+          "argv": ["manifest", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {"path": ["comparison", "status"], "op": "equals", "value": "ok"},
+                {
+                  "path": ["manifest", "docs"],
+                  "op": "not_contains",
+                  "value": "docs/sdd/features/export-report/READINESS.md"
+                },
+                {
+                  "path": ["manifest", "docs"],
+                  "op": "not_contains",
+                  "value": "docs/sdd/features/blocked-export/READINESS.md"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

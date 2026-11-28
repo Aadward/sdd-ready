@@ -70,3 +70,13 @@ python sdd-ready/scripts/sdd_ready.py manifest --root . --write
 ```
 
 Python is optional; no network, no third-party packages.
+
+## Run the CLI fixture harness
+
+The end-to-end harness runs the helper as a subprocess against committed fixture repositories and checks exit codes, JSON shape, human-readable diagnostics, and file effects. It needs only the Python standard library and no network access:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Fixtures live under `tests/fixtures/`; each has a `fixture.json` descriptor. See [`tests/README.md`](tests/README.md) for the fixture format and how to add one. CI runs the harness on push and pull request for Python 3.9 and 3.12 on Linux and Windows.

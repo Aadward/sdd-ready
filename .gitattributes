@@ -1,0 +1,3 @@
+# Fixtures are byte-for-byte golden repositories: their committed manifests
+# hash the files, so line-ending conversion would make them platform-dependent.
+tests/fixtures/** -text

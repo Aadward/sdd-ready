@@ -1,0 +1,70 @@
+{
+  "description": "A required context doc is missing, so check must fail with a hard error.",
+  "cases": [
+    {
+      "id": "check-json-missing",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 1,
+            "json": {
+              "assertions": [
+                {"path": ["errors"], "op": "length_equals", "value": 1},
+                {"path": ["errors"], "op": "contains", "value": "docs/INDEX.md: missing required doc"},
+                {"path": ["warnings"], "op": "equals", "value": []}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-human-missing",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}"],
+          "expect": {
+            "returncode": 1,
+            "stdout_contains": [
+              "Errors: 1",
+              "[ERROR] docs/INDEX.md: missing required doc"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "manifest-json-removed",
+      "steps": [
+        {
+          "argv": ["manifest", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {"path": ["comparison", "status"], "op": "equals", "value": "ok"},
+                {"path": ["comparison", "docs", "docs/INDEX.md", "status"], "op": "equals", "value": "removed"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "manifest-human-removed",
+      "steps": [
+        {
+          "argv": ["manifest", "--root", "{root}"],
+          "expect": {
+            "returncode": 0,
+            "stdout_contains": [
+              "Removed: 1",
+              "removed: `docs/INDEX.md`"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

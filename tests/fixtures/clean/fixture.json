@@ -1,0 +1,172 @@
+{
+  "description": "A complete, fresh single-context repository.",
+  "cases": [
+    {
+      "id": "check-json",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "required_keys": ["root", "errors", "warnings"],
+              "assertions": [
+                {"path": ["errors"], "op": "equals", "value": []},
+                {"path": ["warnings"], "op": "equals", "value": []}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-human",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}"],
+          "expect": {
+            "returncode": 0,
+            "stdout_contains": ["# SDD-Ready Check", "Errors: 0", "All checks passed."]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inventory-json",
+      "steps": [
+        {
+          "argv": ["inventory", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "required_keys": [
+                "root",
+                "files_scanned",
+                "languages",
+                "manifests",
+                "commands",
+                "java",
+                "test_dirs",
+                "ci",
+                "top_level_dirs",
+                "entry_candidates",
+                "docs",
+                "openspec",
+                "git_head"
+              ],
+              "assertions": [
+                {"path": ["languages"], "op": "contains", "value": ["Python", 2]},
+                {"path": ["manifests"], "op": "equals", "value": []},
+                {"path": ["commands"], "op": "equals", "value": {}},
+                {"path": ["java"], "op": "equals", "value": null},
+                {"path": ["test_dirs"], "op": "contains", "value": "test"},
+                {"path": ["entry_candidates"], "op": "contains", "value": "src/app.py"},
+                {"path": ["docs"], "op": "contains", "value": "docs/PROJECT.md"},
+                {"path": ["openspec"], "op": "equals", "value": null}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "inventory-human",
+      "steps": [
+        {
+          "argv": ["inventory", "--root", "{root}"],
+          "expect": {
+            "returncode": 0,
+            "stdout_contains": [
+              "# Inventory",
+              "Python",
+              "Test directories",
+              "Entry candidates",
+              "`src/app.py`"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "manifest-json",
+      "steps": [
+        {
+          "argv": ["manifest", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "required_keys": ["manifest", "comparison", "written"],
+              "assertions": [
+                {"path": ["manifest", "version"], "op": "equals", "value": 1},
+                {"path": ["manifest", "docs"], "op": "contains", "value": "docs/PROJECT.md"},
+                {"path": ["manifest", "docs", "docs/PROJECT.md", "hashes"], "op": "contains", "value": "src/app.py"},
+                {"path": ["comparison", "status"], "op": "equals", "value": "ok"},
+                {"path": ["comparison", "docs", "docs/PROJECT.md", "status"], "op": "equals", "value": "fresh"},
+                {"path": ["written"], "op": "equals", "value": false}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "manifest-human",
+      "steps": [
+        {
+          "argv": ["manifest", "--root", "{root}"],
+          "expect": {
+            "returncode": 0,
+            "stdout_contains": [
+              "# Manifest",
+              "Docs with `sdd.sources`: 10",
+              "Fresh: 10  Stale: 0  New: 0  Removed: 0",
+              "Dry run"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "manifest-write-refreshes",
+      "copy_fixture": true,
+      "steps": [
+        {
+          "argv": ["manifest", "--root", "{root}", "--write", "--json"],
+          "expect": {
+            "returncode": 0,
+            "files_exist": ["docs/sdd/manifest.json"],
+            "json": {
+              "assertions": [
+                {"path": ["written"], "op": "equals", "value": true},
+                {"path": ["comparison", "status"], "op": "equals", "value": "ok"}
+              ]
+            }
+          }
+        },
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {"path": ["errors"], "op": "equals", "value": []},
+                {"path": ["warnings"], "op": "equals", "value": []}
+              ]
+            }
+          }
+        },
+        {
+          "argv": ["manifest", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {"path": ["comparison", "docs", "docs/PROJECT.md", "status"], "op": "equals", "value": "fresh"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

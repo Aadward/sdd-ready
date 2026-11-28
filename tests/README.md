@@ -1,0 +1,54 @@
+# CLI fixture harness
+
+End-to-end tests for `sdd-ready/scripts/sdd_ready.py`. The helper is invoked
+as a subprocess, so the harness observes the same interface users and CI see:
+exit codes, stdout/stderr text, JSON output, and file effects.
+
+## Run
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Requires Python 3.9+ and uses only the standard library. The harness makes no
+network calls.
+
+## Fixtures
+
+Every directory under `tests/fixtures` with a `fixture.json` descriptor is
+discovered automatically. Each case becomes one unittest method; adding a
+fixture does not require changing `fixture_runner.py` or `test_cli_fixtures.py`.
+
+Current fixtures:
+
+| Fixture | Proves |
+|---|---|
+| `clean` | `check` is clean, `inventory` and `manifest` report expected shapes, `manifest --write` resets freshness |
+| `stale` | a source change after `manifest --write` is reported as stale evidence |
+| `feature-report` | a valid feature report is ignored and an invalid menu placeholder is warned about |
+| `missing-required-doc` | a missing required doc is a hard error (exit 1) and appears as `removed` in the manifest |
+
+## Adding a fixture
+
+1. Create `tests/fixtures/<name>/` as a tiny self-contained repository.
+2. Add a `fixture.json` with `cases` and `steps`.
+3. Run the command above.
+
+A step supports:
+
+- `argv`: helper arguments; `{root}` expands to the fixture root.
+- `expect.returncode`: expected exit code (default `0`).
+- `expect.stdout_contains` / `stdout_not_contains`: literal text checks.
+- `expect.stderr_contains` / `stderr_not_contains`: literal text checks.
+- `expect.files_exist`: paths that must exist after the command.
+- `expect.json.required_keys`: required top-level JSON keys.
+- `expect.json.assertions`: `{path, op, value}` checks. Supported ops:
+  `equals`, `not_equals`, `contains`, `not_contains`, `length_equals`, and
+  `type`.
+
+Set `"copy_fixture": true` on a case that writes files, so it runs against a
+temporary copy and never mutates the committed fixture.
+
+Fixtures are marked `-text` in the root `.gitattributes`. Their committed
+manifests hash the files, so line-ending conversion would make the `clean`
+fixture fail on a different platform.
