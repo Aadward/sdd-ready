@@ -491,6 +491,45 @@ class TemplatePlaceholderTest(unittest.TestCase):
         self.assertIn("Scope/non-goal check", read(FEATURE_READINESS_MD))
 
 
+class PortableTemplatesTest(unittest.TestCase):
+    """Core templates stay language-neutral; Java conventions live in java.md."""
+
+    JAVA_ONLY_GLOBS = (
+        "src/main/java/",
+        "src/main/resources/",
+        "src/main/webapp/",
+        "src/test/java/",
+        "src/test/resources/",
+    )
+    JAVA_ONLY_BUILD_FILES = ("pom.xml", "build.gradle", "build.gradle.kts", "mvnw", "gradlew")
+
+    def test_core_templates_do_not_hardcode_java_layouts(self) -> None:
+        for path in sorted(TEMPLATES_DIR.glob("*.md")):
+            text = read(path)
+            for glob in self.JAVA_ONLY_GLOBS:
+                self.assertNotIn(glob, text, msg=f"{path.name} hardcodes {glob}")
+            for build_file in self.JAVA_ONLY_BUILD_FILES:
+                self.assertNotIn(build_file, text, msg=f"{path.name} hardcodes {build_file}")
+
+    def test_core_templates_use_language_neutral_source_and_test_defaults(self) -> None:
+        for name in ("DOMAIN.md", "FEATURE_READINESS.md", "QUALITY.md", "READINESS.md"):
+            text = read(TEMPLATES_DIR / name)
+            self.assertIn("src/**", text, msg=f"{name} needs a language-neutral source glob")
+            self.assertIn("tests/**", text, msg=f"{name} needs a language-neutral test glob")
+
+    def test_java_adapter_owns_java_specific_globs(self) -> None:
+        text = read(SKILL_DIR / "references" / "java.md")
+        for glob in self.JAVA_ONLY_GLOBS:
+            self.assertIn(glob, text, msg=f"java.md must document {glob}")
+        for build_file in ("pom.xml", "build.gradle", "build.gradle.kts", "mvnw", "gradlew"):
+            self.assertIn(build_file, text, msg=f"java.md must document {build_file}")
+
+    def test_artifact_spec_keeps_both_domain_layouts_canonical(self) -> None:
+        spec = read(ARTIFACT_SPEC)
+        self.assertIn("docs/DOMAIN.md", spec)
+        self.assertIn("docs/domain/<context>.md", spec)
+
+
 class ForbiddenPhraseTest(unittest.TestCase):
     """Reviewed exact phrases that must not return to the active docs."""
 

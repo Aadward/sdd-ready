@@ -1,0 +1,25 @@
+{
+  "description": "A Python requirements-only checkout. The manifest lists pytest but declares no build backend, so inventory must report candidates with explicit caveats instead of guessing.",
+  "cases": [
+    {
+      "id": "inventory-json-reports-candidates",
+      "steps": [
+        {
+          "argv": ["inventory", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {"path": ["commands", "python", "manifest"], "op": "equals", "value": "requirements.txt"},
+                {"path": ["commands", "python", "build", "command"], "op": "equals", "value": null},
+                {"path": ["commands", "python", "test", "command"], "op": "equals", "value": "python -m pytest"},
+                {"path": ["commands", "python", "test", "confidence"], "op": "equals", "value": "candidate"},
+                {"path": ["commands", "python", "test", "caveat"], "op": "contains", "value": "no test configuration"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

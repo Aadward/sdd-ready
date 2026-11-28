@@ -1,0 +1,39 @@
+{
+  "description": "A small repository that keeps one docs/DOMAIN.md while a template-shaped source list cites docs/domain/**. The alternative domain layout must not produce a zero-match warning.",
+  "cases": [
+    {
+      "id": "check-json-accepts-domain-doc-alternative",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {"path": ["errors"], "op": "equals", "value": []},
+                {"path": ["warnings"], "op": "equals", "value": []}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-strict-accepts-domain-doc-alternative",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--strict", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {"path": ["errors"], "op": "equals", "value": []},
+                {"path": ["warnings"], "op": "equals", "value": []}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

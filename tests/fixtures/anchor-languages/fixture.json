@@ -1,0 +1,37 @@
+{
+  "description": "Common non-Java code-anchor extensions are recognized, and unresolved path-like anchors still warn.",
+  "cases": [
+    {
+      "id": "check-json-recognizes-non-java-anchors",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--allow-missing", "--json"],
+          "expect": {
+            "returncode": 0,
+            "stdout_contains": [
+              "src/missing.py#anything",
+              "src/missing.go#anything",
+              "src/missing.rs#anything",
+              "src/missing.cs#anything",
+              "src/missing.rb#anything",
+              "src/missing.php#anything"
+            ],
+            "stdout_not_contains": [
+              "missing code anchor `src/app.py#greeting`",
+              "missing code anchor `src/main.go#main`",
+              "missing code anchor `pkg/service.go#Serve`",
+              "missing code anchor `src/lib.rs#handle`",
+              "missing code anchor `src/Program.cs#Main`",
+              "missing code anchor `src/app.rb#greet`",
+              "missing code anchor `src/index.php#greet`",
+              "missing code anchor `src/app.js#greet`",
+              "missing code anchor `src/app.ts#greet`",
+              "missing code anchor `src/schema.sql#users`",
+              "anchor symbol not found"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -4,9 +4,8 @@ sdd:
   scope: <context>
   confidence: mixed
   sources:
-    - src/main/**
-    - src/test/**
-    - tests/<context>/**
+    - src/**
+    - tests/**
   verified: <YYYY-MM-DD>
 ---
 

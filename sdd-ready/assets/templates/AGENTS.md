@@ -19,9 +19,8 @@
 
 | Path | What lives there | Notes |
 |---|---|---|
-| `src/main/java/` |  | Java: production code |
-| `src/main/resources/` |  | config, messages |
-| `src/test/java/` |  | tests |
+| `src/` |  | production code |
+| `tests/` |  | tests |
 | `docs/` |  | context docs |
 
 ## 3. Read order for a feature

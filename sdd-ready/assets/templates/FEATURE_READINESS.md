@@ -9,8 +9,8 @@ sdd:
     - docs/ARCHITECTURE.md
     - docs/QUALITY.md
     - docs/INDEX.md
-    - src/main/**
-    - src/test/**
+    - src/**
+    - tests/**
   verified: <YYYY-MM-DD>
   baseline: <git-commit>
 ---

@@ -1,0 +1,59 @@
+{
+  "description": "A non-Java checkout with Python, Rust, and Go manifests; inventory must report each manifest's build and test commands without interpreting Java conventions.",
+  "cases": [
+    {
+      "id": "inventory-json-detects-language-commands",
+      "steps": [
+        {
+          "argv": ["inventory", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "required_keys": ["commands", "java", "languages", "manifests"],
+              "assertions": [
+                {"path": ["java"], "op": "equals", "value": null},
+                {"path": ["manifests"], "op": "contains", "value": "pyproject.toml"},
+                {"path": ["manifests"], "op": "contains", "value": "Cargo.toml"},
+                {"path": ["manifests"], "op": "contains", "value": "go.mod"},
+                {"path": ["commands", "python", "manifest"], "op": "equals", "value": "pyproject.toml"},
+                {"path": ["commands", "python", "build", "command"], "op": "equals", "value": "python -m build"},
+                {"path": ["commands", "python", "build", "confidence"], "op": "equals", "value": "candidate"},
+                {"path": ["commands", "python", "test", "command"], "op": "equals", "value": "python -m pytest"},
+                {"path": ["commands", "python", "test", "confidence"], "op": "equals", "value": "declared"},
+                {"path": ["commands", "rust", "manifest"], "op": "equals", "value": "Cargo.toml"},
+                {"path": ["commands", "rust", "build", "command"], "op": "equals", "value": "cargo build"},
+                {"path": ["commands", "rust", "test", "command"], "op": "equals", "value": "cargo test"},
+                {"path": ["commands", "rust", "test", "confidence"], "op": "equals", "value": "declared"},
+                {"path": ["commands", "go", "manifest"], "op": "equals", "value": "go.mod"},
+                {"path": ["commands", "go", "build", "command"], "op": "equals", "value": "go build ./..."},
+                {"path": ["commands", "go", "test", "command"], "op": "equals", "value": "go test ./..."},
+                {"path": ["commands", "go", "test", "confidence"], "op": "equals", "value": "declared"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "inventory-human-shows-language-commands",
+      "steps": [
+        {
+          "argv": ["inventory", "--root", "{root}"],
+          "expect": {
+            "returncode": 0,
+            "stdout_contains": [
+              "## Python",
+              "`pyproject.toml`",
+              "`python -m pytest`",
+              "## Rust",
+              "`cargo test`",
+              "## Go",
+              "`go test ./...`"
+            ],
+            "stdout_not_contains": ["## Java"]
+          }
+        }
+      ]
+    }
+  ]
+}

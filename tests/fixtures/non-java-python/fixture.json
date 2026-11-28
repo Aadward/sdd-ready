@@ -1,0 +1,57 @@
+{
+  "description": "A complete non-Java Python repository using docs/domain/*.md and language-neutral source/test globs. A source list that cites the alternative docs/DOMAIN.md layout must not create a false zero-match warning.",
+  "cases": [
+    {
+      "id": "check-json-portable-python",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "stdout_not_contains": ["src/main", "src/test", "matches no files"],
+            "json": {
+              "assertions": [
+                {"path": ["errors"], "op": "equals", "value": []},
+                {"path": ["warnings"], "op": "equals", "value": []}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-human-portable-python",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}"],
+          "expect": {
+            "returncode": 0,
+            "stdout_contains": ["All checks passed."],
+            "stdout_not_contains": ["src/main", "src/test", "matches no files", "Java"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "inventory-json-portable-python",
+      "steps": [
+        {
+          "argv": ["inventory", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {"path": ["java"], "op": "equals", "value": null},
+                {"path": ["languages"], "op": "contains", "value": ["Python", 2]},
+                {"path": ["commands", "python", "manifest"], "op": "equals", "value": "pyproject.toml"},
+                {"path": ["commands", "python", "test", "command"], "op": "equals", "value": "python -m pytest"},
+                {"path": ["commands", "python", "test", "confidence"], "op": "equals", "value": "declared"},
+                {"path": ["docs"], "op": "contains", "value": "docs/domain/greeting.md"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

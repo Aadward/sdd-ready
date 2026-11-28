@@ -14,7 +14,7 @@ sdd:
     - docs/QUALITY.md
     - docs/INDEX.md
     - src/**
-    - test/**
+    - tests/**
   verified: <YYYY-MM-DD>
   baseline: <git-commit>
 ---
