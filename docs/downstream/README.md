@@ -1,6 +1,6 @@
-# Downstream backlog (not part of `sdd-ready` v0.2)
+# Downstream backlog (outside the installable `sdd-ready` skill)
 
-These artifacts are intentionally **not** referenced by `SKILL.md` or the current A/B workflow:
+These artifacts live at the repository's `docs/downstream/` level, **not** inside `sdd-ready/`, so installing the skill never ships PR or review material. They are intentionally **not** referenced by `SKILL.md` or the current A/B workflow:
 
 - `review-packet.md` — PR review packet and independent implementation verifier.
 - `pr-packet.md` — PR body template.
