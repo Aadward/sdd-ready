@@ -7,8 +7,8 @@ Two different readiness questions. Do not merge them.
 - [A. Project readiness (6 dimensions, 0-2)](#a-project-readiness-6-dimensions-02)
   - [Levels](#levels)
   - [Context layouts](#context-layouts)
-    - [Layout A — one index with per-context H2 sections](#layout-a-one-index-with-per-context-h2-sections)
-    - [Layout B — one report per context](#layout-b-one-report-per-context)
+    - [Layout A: one index with per-context H2 sections](#layout-a-one-index-with-per-context-h2-sections)
+    - [Layout B: one report per context](#layout-b-one-report-per-context)
   - [Report shape for one context](#report-shape-for-one-context)
   - [Scoring tips](#scoring-tips)
 - [B. Feature readiness (5 dimensions, 0-2)](#b-feature-readiness-5-dimensions-02)
@@ -69,7 +69,7 @@ Layout contract:
 | No global score | The index may have a context/level/report table, but no `Level:` line and no six-dimension score table. |
 | Budget | 100 lines per context, not per file. Layout A measures each H2 section body; layout B measures each context file. |
 
-#### Layout A — one index with per-context H2 sections
+#### Layout A: one index with per-context H2 sections
 
 ```md
 ---
@@ -122,7 +122,7 @@ Repeat the block above with an independent level, six scores, calibration, and
 gap list. Do not add a global level or a shared score table.
 ```
 
-#### Layout B — one report per context
+#### Layout B: one report per context
 
 `docs/sdd/READINESS.md` is an index only:
 

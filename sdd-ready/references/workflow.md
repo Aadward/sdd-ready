@@ -5,13 +5,13 @@
 ## Contents
 
 - [A. Bootstrap](#a-bootstrap)
-  - [Phase 0 — Detect and scope](#phase-0-detect-and-scope)
-  - [Phase 1 — Inventory](#phase-1-inventory)
-  - [Phase 2 — Harvest evidence](#phase-2-harvest-evidence)
-  - [Phase 3 — Draft before asking](#phase-3-draft-before-asking)
-  - [Phase 4 — Ask only residual gaps](#phase-4-ask-only-residual-gaps)
-  - [Phase 5 — Write and merge](#phase-5-write-and-merge)
-  - [Phase 6 — Validate and hand off](#phase-6-validate-and-hand-off)
+  - [Phase 0: Detect and scope](#phase-0-detect-and-scope)
+  - [Phase 1: Inventory](#phase-1-inventory)
+  - [Phase 2: Harvest evidence](#phase-2-harvest-evidence)
+  - [Phase 3: Draft before asking](#phase-3-draft-before-asking)
+  - [Phase 4: Ask only residual gaps](#phase-4-ask-only-residual-gaps)
+  - [Phase 5: Write and merge](#phase-5-write-and-merge)
+  - [Phase 6: Validate and hand off](#phase-6-validate-and-hand-off)
 - [A. Refresh](#a-refresh)
 - [A. Audit](#a-audit)
 - [B. Assess](#b-assess)
@@ -19,7 +19,7 @@
 
 ## A. Bootstrap
 
-### Phase 0 — Detect and scope
+### Phase 0: Detect and scope
 
 - Repo root, git status, languages, build wrappers, modules, CI, test commands.
 - Existing docs: README, `docs/`, ADRs, OpenAPI/GraphQL/protobuf, schema docs, runbooks.
@@ -29,7 +29,7 @@
 
 Stop if the repo is generated/vendored or has no product intent; say so instead of inventing context.
 
-### Phase 1 — Inventory
+### Phase 1: Inventory
 
 - Run `scripts/sdd_ready.py inventory` if available.
 - Read package/build manifests, CI, test config, entry points, modules, top-level dirs.
@@ -37,7 +37,7 @@ Stop if the repo is generated/vendored or has no product intent; say so instead 
 - Skip `node_modules`, `vendor`, build output, generated code, binaries, lockfiles.
 - Output: languages, commands, test dirs, CI, entry candidates, existing docs.
 
-### Phase 2 — Harvest evidence
+### Phase 2: Harvest evidence
 
 Read in this order, keeping anchors:
 
@@ -59,7 +59,7 @@ Rules:
 
 **Independence:** A-generated docs are not independent evidence. A readiness score must point to code/tests/ADRs, not merely to another doc A just wrote. Use a fresh auditor to sample claims before declaring L3.
 
-### Phase 3 — Draft before asking
+### Phase 3: Draft before asking
 
 - Copy only templates with real content from `assets/templates/`.
 - Keep budgets; split by domain instead of growing one file.
@@ -68,7 +68,7 @@ Rules:
 - Build `INDEX.md` from capability → entry → rules → tests → docs.
 - For Java, record Build & runtime under Verification/Architecture: wrapper, JDK, DB/containers, build/test/run commands, known limits.
 
-### Phase 4 — Ask only residual gaps
+### Phase 4: Ask only residual gaps
 
 - Classify each unknown: inferable / conventional / assumable / must ask / human-only.
 - Ask at most 5 must-ask questions, ranked by impact × blocking. Refresh defaults to writing non-blocking gaps to `UNKNOWNS.md`; only blocking/high-impact questions interrupt.
@@ -76,14 +76,14 @@ Rules:
 - If no structured question tool, write to `UNKNOWNS.md` and continue with defaults.
 - Stop before guessing on irreversible/security items.
 
-### Phase 5 — Write and merge
+### Phase 5: Write and merge
 
 - Use managed blocks for shared files.
 - Preserve human decisions, answers, and prose.
 - For OpenSpec 2.x: `AGENTS.md` is yours; prefer `config.yaml` `context`/`rules`/`operations`; don't fork schema by default.
 - For OpenSpec 1.x: use managed blocks; don't clobber its `AGENTS.md` hand-off.
 
-### Phase 6 — Validate and hand off
+### Phase 6: Validate and hand off
 
 - Run `scripts/sdd_ready.py check --allow-missing` during bootstrap; without `--allow-missing` before declaring ready.
 - Run `scripts/sdd_ready.py manifest --write` if the repo will use incremental refresh.

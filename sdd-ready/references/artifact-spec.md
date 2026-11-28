@@ -13,7 +13,7 @@ Every document must answer a question that code and tests cannot answer quickly.
 - [Document rules](#document-rules)
   - [AGENTS.md](#agentsmd)
   - [PROJECT.md](#projectmd)
-  - [DOMAIN.md or domain/context.md](#domainmd-domaincontextmd)
+  - [DOMAIN.md and domain/context.md](#domainmd-and-domaincontextmd)
   - [ARCHITECTURE.md](#architecturemd)
   - [GLOSSARY.md](#glossarymd)
   - [DECISIONS.md](#decisionsmd)
@@ -133,7 +133,7 @@ Readiness reports are evidence about code, not about other docs. `READINESS.md` 
 - Success/failure definitions.
 - External systems and contract owners.
 
-### DOMAIN.md / domain/<context>.md
+### DOMAIN.md and domain/<context>.md
 
 - Bounded context and relationships.
 - Core entities and lifecycles/state machines; states and transitions only, not fields.
