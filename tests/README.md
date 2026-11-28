@@ -25,7 +25,8 @@ with network audit events blocked.
 for the active documentation: UNKNOWNS capacity (30 open / 160 lines), AUTONOMY
 ownership, B's framework boundary, optional REQUEST provenance, version
 references, the L3 ARCHITECTURE/DECISIONS and zero-false-READY rules, refresh
-question defaults, size budgets, and template placeholders. It scans an
+question defaults, size budgets, portable language-neutral templates, and
+template placeholders. It scans an
 explicit allowlist of active skill/reference/template/README files. Historical
 design docs, changelogs, pilot/calibration reports, and `tests/fixtures/**` are
 excluded because they intentionally preserve old values; the historical design
@@ -79,6 +80,11 @@ Current fixtures:
 | `readiness-multi-global-score` | a multi-context report with a global `Level:` or score table is a hard error |
 | `readiness-split` | an index plus one complete readiness report per context is clean and visible to `manifest` |
 | `readiness-split-unindexed` | a context report missing from `sdd.contexts` is a hard error |
+| `non-java-python` | a complete Python repo using `docs/domain/*.md`, `src/**`, and `tests/**` passes without Java-specific or alternate-domain-layout warnings |
+| `domain-single` | a small repo using `docs/DOMAIN.md` accepts a source list that cites the alternative `docs/domain/**` layout |
+| `inventory-non-java` | inventory reports Python, Rust, and Go build/test commands from their manifests |
+| `inventory-python-requirements` | a requirements-only Python repo reports candidate commands with caveats |
+| `anchor-languages` | code anchors in Python, Go, Rust, C#, Ruby, PHP, JS/TS, and SQL resolve, while missing anchors with those extensions still warn |
 
 ## Adding a fixture
 

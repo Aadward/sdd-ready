@@ -201,9 +201,16 @@ def check_links(root: Path, doc: Path, text: str) -> List[str]:
     return errors
 
 
+ANCHOR_EXTENSIONS = (
+    "java", "kt", "kts", "gradle", "groovy", "xml", "yml", "yaml", "properties",
+    "xhtml", "js", "jsx", "mjs", "cjs", "ts", "tsx", "sql", "py", "pyi", "go",
+    "rs", "cs", "rb", "php", "swift", "scala", "c", "h", "cc", "cpp", "cxx",
+    "hpp", "hh", "sh", "bash", "ps1", "ex", "exs", "clj", "hs", "dart", "vue",
+    "svelte", "json", "toml",
+)
 ANCHOR_RE = re.compile(
-    r"`([^`\s]+?\.(?:java|kt|xml|yml|yaml|properties|xhtml|js|ts|tsx|sql|gradle|kts|toml|json))"
-    r"(?:#([A-Za-z0-9_.$]+))?`"
+    r"`([^`\s]+?\.(?:" + "|".join(ANCHOR_EXTENSIONS) + r"))"
+    r"(?:#([A-Za-z0-9_.$:-]+))?`"
 )
 
 
@@ -220,6 +227,8 @@ def resolve_anchor_path(root: Path, raw: str) -> Optional[Path]:
     for base in (
         "src/main/java", "src/test/java", "src/main/resources", "src/main/webapp",
         "src/test/resources", ".github/workflows", "src/main/liberty/config", "src/main",
+        "src", "lib", "app", "pkg", "internal", "cmd", "test", "tests", "spec",
+        "specs", "__tests__",
     ):
         matches = list((root / base).glob(f"**/{raw}"))
         if len(matches) == 1 and matches[0].is_file():

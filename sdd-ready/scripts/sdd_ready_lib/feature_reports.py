@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 from sdd_ready_lib.constants import FEATURES_DIR, LANG_BY_EXT
-from sdd_ready_lib.evidence import expand_sources
+from sdd_ready_lib.evidence import domain_layout_alternative, expand_sources
 from sdd_ready_lib.frontmatter import sdd_meta
 from sdd_ready_lib.fsutil import read_text
 from sdd_ready_lib.markdown import (
@@ -343,6 +343,8 @@ def _validate_provenance(
             continue
         files = expand_sources(root, [pattern])["files"]
         if not files:
+            if domain_layout_alternative(root, pattern):
+                continue
             errors.append(
                 f"{rel}: missing source: sdd.sources pattern matches no files: `{pattern}`"
             )

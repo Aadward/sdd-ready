@@ -57,6 +57,11 @@ REQUIRED_DOCS = [
 # when they are absent; the warning is intentional.
 OPTIONAL_DOCS = ["docs/ARCHITECTURE.md", "docs/DECISIONS.md"]
 
+# The two supported domain-document layouts. A source list may cite either one;
+# the checker treats them as alternatives rather than demanding both.
+DOMAIN_DOC = "docs/DOMAIN.md"
+DOMAIN_DIR = "docs/domain"
+
 UNKNOWNS_OPEN_BUDGET = 30
 
 BUDGETS = {

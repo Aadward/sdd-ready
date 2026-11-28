@@ -4,14 +4,9 @@ sdd:
   scope: global
   confidence: mixed
   sources:
+    - src/**
     - tests/**
-    - src/test/**
     - .github/workflows/**
-    - pom.xml
-    - build.gradle
-    - build.gradle.kts
-    - package.json
-    - pyproject.toml
   verified: <YYYY-MM-DD>
 ---
 
@@ -31,8 +26,8 @@ sdd:
 
 | Fact | Value | Evidence |
 |---|---|---|
-| Wrapper | `mvnw` / `gradlew` / none |  |
-| JDK |  |  |
+| Build tool | <tool + version> |  |
+| Runtime | <runtime + version> |  |
 | Build command |  |  |
 | Test command |  |  |
 | Run command |  |  |

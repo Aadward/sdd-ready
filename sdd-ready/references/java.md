@@ -27,6 +27,12 @@ Detect:
 - Commands: `./mvnw test`, `./mvnw -DskipTests package`, `./gradlew test`, `./gradlew build`.
 - Docs: README, `docs/`, OpenAPI (`openapi.yaml`, `swagger.json`), Postman.
 
+When a core template shows the neutral `src/**` and `tests/**` defaults, map them for Java to:
+
+- Production: `src/main/java/**`, `src/main/resources/**`, `src/main/webapp/**`.
+- Tests and fixtures: `src/test/java/**`, `src/test/resources/**`.
+- Build files: `pom.xml`, `build.gradle`, `build.gradle.kts`, plus the module path in a multi-module build.
+
 `-DskipTests package` compiles main + test code and packages, but does not run tests. Record whether `test` actually ran or is `UNVERIFIED`; never write "tests pass" from a skip-tests build. A `test` run that executes zero tests, or only starts a Spring context, is not behavior verification. A full test run that fails only on a missing local prerequisite (Payara, Docker, port) is `UNVERIFIED` for behavior, but the prerequisite itself is a documented verification gap.
 
 Record Build & runtime under Verification/Architecture: wrapper, JDK, DB/containers, build/test/run commands, known limits.

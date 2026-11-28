@@ -6,9 +6,6 @@ sdd:
   sources:
     - src/**
     - infra/**
-    - pom.xml
-    - build.gradle
-    - build.gradle.kts
     - .github/workflows/**
   verified: <YYYY-MM-DD>
 ---

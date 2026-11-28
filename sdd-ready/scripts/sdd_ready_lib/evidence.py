@@ -8,7 +8,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Sequence, Set
 
-from sdd_ready_lib.constants import EVIDENCE_EXCLUDE, FEATURES_DIR, MANIFEST_REL
+from sdd_ready_lib.constants import (
+    DOMAIN_DIR,
+    DOMAIN_DOC,
+    EVIDENCE_EXCLUDE,
+    FEATURES_DIR,
+    MANIFEST_REL,
+)
 from sdd_ready_lib.fsutil import git_head, is_skipped, read_text, sha256_file
 from sdd_ready_lib.frontmatter import sdd_meta
 from sdd_ready_lib.output import EXIT_OK, EXIT_USAGE, eprint, print_json
@@ -42,6 +48,23 @@ def expand_sources(root: Path, patterns: Sequence[str]) -> Dict[str, List[str]]:
             include.update(matched)
     files = sorted(include - exclude)
     return {"files": files}
+
+
+def domain_layout_alternative(root: Path, pattern: str) -> bool:
+    """Return true when *pattern* cites the other supported domain-doc layout."""
+    normalized = pattern.strip().replace("\\", "/")
+    if normalized.startswith("./"):
+        normalized = normalized[2:]
+    if normalized == DOMAIN_DOC:
+        domain_dir = root / DOMAIN_DIR
+        return domain_dir.is_dir() and any(domain_dir.glob("*.md"))
+    if normalized == DOMAIN_DIR or normalized.startswith(DOMAIN_DIR + "/"):
+        if not (root / DOMAIN_DOC).is_file():
+            return False
+        # A concrete missing file under an active split layout is a real gap.
+        domain_dir = root / DOMAIN_DIR
+        return not (domain_dir.is_dir() and any(domain_dir.glob("*.md")))
+    return False
 
 
 def build_manifest(root: Path) -> Dict[str, object]:

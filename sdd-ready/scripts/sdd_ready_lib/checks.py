@@ -8,6 +8,8 @@ from typing import List, Tuple
 
 from sdd_ready_lib.constants import (
     BUDGETS,
+    DOMAIN_DIR,
+    DOMAIN_DOC,
     HARD_SECRETS,
     OPTIONAL_DOCS,
     PLACEHOLDER_RE,
@@ -15,7 +17,12 @@ from sdd_ready_lib.constants import (
     SOFT_SECRETS,
     UNKNOWNS_OPEN_BUDGET,
 )
-from sdd_ready_lib.evidence import build_manifest, compare_manifest, expand_sources
+from sdd_ready_lib.evidence import (
+    build_manifest,
+    compare_manifest,
+    domain_layout_alternative,
+    expand_sources,
+)
 from sdd_ready_lib.feature_reports import check_feature_reports
 from sdd_ready_lib.fsutil import read_text
 from sdd_ready_lib.frontmatter import sdd_meta
@@ -83,17 +90,17 @@ def cmd_check(args: argparse.Namespace) -> int:
             docs.append(rel)
 
     domain_docs: List[Path] = []
-    single_domain = root / "docs" / "DOMAIN.md"
+    single_domain = root / DOMAIN_DOC
     if single_domain.is_file():
         domain_docs.append(single_domain)
-    domain_dir = root / "docs" / "domain"
+    domain_dir = root / DOMAIN_DIR
     if domain_dir.is_dir():
         domain_docs.extend(sorted(domain_dir.glob("*.md")))
     if not domain_docs:
         if args.allow_missing:
-            warnings.append("docs/DOMAIN.md or docs/domain/*.md: missing (allowed by --allow-missing)")
+            warnings.append(f"{DOMAIN_DOC} or {DOMAIN_DIR}/*.md: missing (allowed by --allow-missing)")
         else:
-            errors.append("docs/DOMAIN.md or docs/domain/*.md: missing required domain doc")
+            errors.append(f"{DOMAIN_DOC} or {DOMAIN_DIR}/*.md: missing required domain doc")
     else:
         docs.extend(path.relative_to(root).as_posix() for path in domain_docs)
 
@@ -144,6 +151,8 @@ def cmd_check(args: argparse.Namespace) -> int:
                             warnings.append(f"{rel}: unresolved placeholder in sdd.sources: `{pattern}`")
                             continue
                         if not expand_sources(root, [pattern])["files"]:
+                            if domain_layout_alternative(root, pattern):
+                                continue
                             warnings.append(f"{rel}: sdd.sources pattern matches no files: `{pattern}`")
                 if not meta.get("verified"):
                     warnings.append(f"{rel}: missing sdd.verified")

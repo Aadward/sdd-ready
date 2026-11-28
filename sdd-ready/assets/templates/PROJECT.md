@@ -5,11 +5,6 @@ sdd:
   confidence: inferred
   sources:
     - README.md
-    - package.json
-    - pyproject.toml
-    - pom.xml
-    - build.gradle
-    - build.gradle.kts
     - docs/ARCHITECTURE.md
     - docs/DOMAIN.md
   verified: <YYYY-MM-DD>
