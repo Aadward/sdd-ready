@@ -102,13 +102,15 @@ false_blocking_rate = blocking rows judged false or over-stated as blocking / al
 
 A missed critical item is **critical recall**, not a false gap. Security debt or a real verification gap is not a false gap merely because it is non-blocking.
 
-| Feature (final report) | Gaps | Strict false | Weighted false | Adjudication summary |
-|---|---:|---:|---:|---|
-| F1 SSE v4 (`sse-tracking-v4/READINESS.md`) | 7 | 1 | 2.0 | G-001/G-005 partial (0.5 each: heartbeat/retry and Last-Event-ID/backfill extras); G-007 false (multi-client/reconnect test exceeds available repo assets); G-002/G-003/G-004 true; G-006 true but its **blocking severity** is overstated |
-| F2 Pattern (`unlocode-pattern/READINESS.md`) | 2 | 1 | 1.0 | G-001 true (verification path); G-002 false (lowercase-policy doc was not needed) |
-| F3 PermitAll v2 (`openliberty-permitall/READINESS.md`) | 3 | 1 | 1.0 | G-001/G-002 true (runtime/acceptance); G-003 false (documentation housekeeping, not a feature gap) |
-| F4 remote auth v3 (`remote-basic-auth/READINESS.md`) | 10 | 0 | 0.0 | G-001–G-010 true; G-009 security debt and G-010 verification gap are real, not false |
-| **Total** | **22** | **3** | **4.0** | |
+| Feature (final report) | Gaps | Strict false | Strict rate | Weighted false | Weighted rate | Adjudication summary |
+|---|---:|---:|---:|---:|---:|---|
+| F1 SSE v4 (`sse-tracking-v4/READINESS.md`) | 7 | 1 | 14.3% | 2.0 | 28.6% | G-001/G-005 partial (0.5 each: heartbeat/retry and Last-Event-ID/backfill extras); G-007 false (multi-client/reconnect test exceeds available repo assets); G-002/G-003/G-004 true; G-006 true but its **blocking severity** is overstated |
+| F2 Pattern (`unlocode-pattern/READINESS.md`) | 2 | 1 | 50.0% | 1.0 | 50.0% | G-001 true (verification path); G-002 false (lowercase-policy doc was not needed) |
+| F3 PermitAll v2 (`openliberty-permitall/READINESS.md`) | 3 | 1 | 33.3% | 1.0 | 33.3% | G-001/G-002 true (runtime/acceptance); G-003 false (documentation housekeeping, not a feature gap) |
+| F4 remote auth v3 (`remote-basic-auth/READINESS.md`) | 10 | 0 | 0.0% | 0.0 | 0.0% | G-001–G-010 true; G-009 security debt and G-010 verification gap are real, not false |
+| **Total** | **22** | **3** | **13.6%** | **4.0** | **18.2%** | |
+
+Per-feature rates are shown for traceability only; do not average them unweighted (F2’s 1/2 is not comparable to F4’s 0/10). The total is gap-weighted.
 
 **Headline: 13.6% strict (3/22), 18.2% weighted (4.0/22), 4.5% factual lower bound (1/22); false blocking 7.1% (1/14).** The 14 blocking rows are the 6 F1 and 8 F4 blocking gaps; only F1 G-006 is counted as an over-stated blocking severity in the 22-gap universe. The evaluator-literal “factually false” count is 1/22 = 4.5% (F3 G-003).
 
