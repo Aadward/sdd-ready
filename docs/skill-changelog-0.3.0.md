@@ -19,7 +19,7 @@
 6. **Zero false READY gate**: L3 calibration fails on one false READY, independent of the 2/3 count.
 7. **Readiness provenance**: readiness reports must cite `src/main/**` and `src/test/**`; docs-only reports are invalid. Source patterns that match no files and unresolved placeholders warn.
 8. **Java security discovery**: `SecurityFilterChain`, method-security enablement, `@RolesAllowed`/`@PermitAll`, `web.xml` constraints, `@Remote`, and annotation namespaces.
-9. **Tooling**: verdict menu cannot pass as `READY`; security-gate row lint; `manifest --write` reports freshness after reset; `UNKNOWNS` capacity aligned (≤30 open / 160 lines); `STATE.md` validation fields.
+9. **Tooling**: verdict menu cannot pass as `READY`; security-gate row lint; `manifest --write` reports freshness after reset; `manifest --dry-run` is the explicit no-write mode (mutually exclusive with `--write`); `UNKNOWNS` capacity aligned (≤30 open / 160 lines); `STATE.md` validation fields. The helper is a thin launcher plus a stdlib-only `scripts/sdd_ready_lib/` package, locked by subprocess contract tests and no-network CI.
 
 ## Evidence
 

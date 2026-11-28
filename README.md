@@ -69,10 +69,15 @@ Then ask: “Use sdd-ready to bootstrap this repo” or “Use sdd-ready to asse
 ```bash
 python sdd-ready/scripts/sdd_ready.py inventory --root .
 python sdd-ready/scripts/sdd_ready.py check --root .
+python sdd-ready/scripts/sdd_ready.py manifest --root . --dry-run
 python sdd-ready/scripts/sdd_ready.py manifest --root . --write
 ```
 
-Python is optional; no network, no third-party packages.
+`manifest --dry-run` reports freshness without writing; it is the explicit form
+of the default and cannot be combined with `--write`. Python is optional; no
+network, no third-party packages. The implementation is the stdlib package
+`sdd-ready/scripts/sdd_ready_lib/`; keep it next to the launcher when copying
+the skill.
 
 ## Run the CLI fixture harness
 

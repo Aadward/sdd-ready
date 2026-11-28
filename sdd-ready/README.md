@@ -63,6 +63,10 @@ There is no automatic `--from-readiness` mode.
 
 The `name` in `SKILL.md` matches the directory (`sdd-ready`), as required by the Agent Skills spec.
 
+If you copy the helper, keep `scripts/sdd_ready.py` and its sibling
+`scripts/sdd_ready_lib/` package together. The launcher imports the package
+from the same directory; copying only the launcher will fail.
+
 Claude Code primarily reads `CLAUDE.md`, not `AGENTS.md`. If the repo uses Claude Code, add a one-line `CLAUDE.md` that points to `AGENTS.md` instead of duplicating the content.
 
 ## Use
@@ -84,11 +88,19 @@ Use sdd-ready to assess this feature for implementation readiness: <feature/requ
 ```bash
 python <skill-dir>/scripts/sdd_ready.py inventory --root .
 python <skill-dir>/scripts/sdd_ready.py check --root .
+python <skill-dir>/scripts/sdd_ready.py manifest --root . --dry-run
 python <skill-dir>/scripts/sdd_ready.py manifest --root . --write
 ```
 
+- `manifest` without `--write` is already a dry run; `--dry-run` states that
+  intent explicitly, never creates `docs/sdd/manifest.json`, and keeps
+  `written: false` in `--json` output. It is mutually exclusive with `--write`.
+  `inventory` and `check` never write, so they have no `--dry-run` flag.
 - Python 3.9+ standard library only.
 - The helper script uses no network, no project scripts, no third-party packages. A may separately run the project's build/test/smoke command as recorded verification evidence; that run may resolve local dependencies or start local containers.
+- The implementation lives in `scripts/sdd_ready_lib/`; `scripts/sdd_ready.py`
+  is a thin launcher. See `../docs/adr/0001-helper-cli-modules.md` for the
+  module split and the 800-line budget interpretation.
 - Optional: if Python is missing, perform the same checks manually.
 - `check` exits non-zero on hard errors (missing required docs, broken links, secrets); it also checks backtick code anchors (`path#symbol`) as best-effort warnings, validates feature-readiness report shape, and detects stale evidence. It is **structural**: it does not certify the readiness level or L3 calibration gate; verify those from `READINESS.md` and the calibration evidence. `--strict` also fails on warnings. Use `--allow-missing` during bootstrap, then run without it before declaring readiness.
 
