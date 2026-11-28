@@ -1,5 +1,5 @@
 {
-  "description": "One valid feature readiness report and one invalid menu placeholder.",
+  "description": "One valid feature readiness report and one invalid report that now hard-fails the schema contract.",
   "cases": [
     {
       "id": "check-json-feature",
@@ -7,27 +7,36 @@
         {
           "argv": ["check", "--root", "{root}", "--json"],
           "expect": {
-            "returncode": 0,
+            "returncode": 1,
             "json": {
               "assertions": [
-                {"path": ["errors"], "op": "equals", "value": []},
                 {
-                  "path": ["warnings"],
+                  "path": ["errors"],
                   "op": "contains",
                   "value": "docs/sdd/features/blocked-export/READINESS.md: missing/invalid `- Verdict: <READY|READY_WITH_ASSUMPTIONS|NOT_READY>` (unfilled menus are invalid)"
                 },
                 {
-                  "path": ["warnings"],
+                  "path": ["errors"],
                   "op": "contains",
                   "value": "docs/sdd/features/blocked-export/READINESS.md: missing `## Scores` section"
                 },
                 {
-                  "path": ["warnings"],
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/blocked-export/READINESS.md: missing `## Assumptions` section"
+                },
+                {
+                  "path": ["errors"],
                   "op": "contains",
                   "value": "docs/sdd/features/blocked-export/READINESS.md: missing `## Gaps` section"
                 },
                 {
                   "path": ["warnings"],
+                  "op": "equals",
+                  "value": []
+                },
+                {
+                  "path": ["errors"],
                   "op": "not_contains",
                   "value": "docs/sdd/features/export-report/READINESS.md"
                 }
@@ -43,11 +52,12 @@
         {
           "argv": ["check", "--root", "{root}"],
           "expect": {
-            "returncode": 0,
+            "returncode": 1,
             "stdout_contains": [
-              "[WARN] docs/sdd/features/blocked-export/READINESS.md: missing/invalid",
+              "[ERROR] docs/sdd/features/blocked-export/READINESS.md: missing/invalid",
               "unfilled menus are invalid",
-              "missing `## Scores` section"
+              "missing `## Scores` section",
+              "missing `## Assumptions` section"
             ]
           }
         }
@@ -62,11 +72,15 @@
             "returncode": 1,
             "json": {
               "assertions": [
-                {"path": ["errors"], "op": "equals", "value": []},
                 {
-                  "path": ["warnings"],
+                  "path": ["errors"],
                   "op": "contains",
                   "value": "docs/sdd/features/blocked-export/READINESS.md: missing/invalid `- Verdict: <READY|READY_WITH_ASSUMPTIONS|NOT_READY>` (unfilled menus are invalid)"
+                },
+                {
+                  "path": ["warnings"],
+                  "op": "equals",
+                  "value": []
                 }
               ]
             }

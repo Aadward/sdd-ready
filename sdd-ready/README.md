@@ -102,7 +102,7 @@ python <skill-dir>/scripts/sdd_ready.py manifest --root . --write
   is a thin launcher. See `../docs/adr/0001-helper-cli-modules.md` for the
   module split and the 800-line budget interpretation.
 - Optional: if Python is missing, perform the same checks manually.
-- `check` exits non-zero on hard errors (missing required docs, broken links, secrets); it also checks backtick code anchors (`path#symbol`) as best-effort warnings, validates feature-readiness report shape, and detects stale evidence. It is **structural**: it does not certify the readiness level or L3 calibration gate; verify those from `READINESS.md` and the calibration evidence. `--strict` also fails on warnings. Use `--allow-missing` during bootstrap, then run without it before declaring readiness.
+- `check` exits non-zero on hard errors (missing required docs, broken links, secrets); it also checks backtick code anchors (`path#symbol`) as best-effort warnings, enforces the feature-readiness report schema (verdict, five score rows, assumptions and gaps tables, applicable gates, source provenance), and detects stale evidence. Feature reports are point-in-time: their sources must still resolve, but they are excluded from the manifest and are not marked stale when source content changes. It is **structural**: it does not certify the readiness level or L3 calibration gate; verify those from `READINESS.md` and the calibration evidence. `--strict` also fails on warnings. Use `--allow-missing` during bootstrap, then run without it before declaring readiness.
 
 ## Scope
 

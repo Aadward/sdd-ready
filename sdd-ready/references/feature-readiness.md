@@ -164,7 +164,6 @@ sdd:
     - docs/ARCHITECTURE.md
     - docs/QUALITY.md
     - docs/INDEX.md
-    - docs/sdd/features/<id>/REQUEST.md
     - src/main/java/com/acme/billing/**
     - src/test/java/com/acme/billing/**
   verified: 2026-11-28
@@ -175,11 +174,12 @@ sdd:
 
 - Verdict: <READY|READY_WITH_ASSUMPTIONS|NOT_READY>
 - Contexts: billing, payments
+- Scope/non-goal check: none
 - Assessed at: <commit/date>
 
 ## Scores
 
-| Dimension | Score | Evidence |
+| Dimension | Score (0–2) | Evidence |
 |---|---|---|
 | Requirement clarity | 2 | feature text + PROJECT.md |
 | Domain context | 2 | domain/billing.md, RefundPolicy.java, RefundPolicyTest.java |
@@ -206,7 +206,32 @@ sdd:
 - or `EXTERNAL`: ask finance for the refund policy
 ```
 
-When a contract or security gate applies, use the gate tables in `assets/templates/FEATURE_READINESS.md`; a report that invokes a gate but omits its decisions is incomplete.
+## Report schema contract (enforced by `check`)
+
+A feature report is a structural contract, not free-form notes. `check` treats the following as hard errors (exit 1); `--allow-missing` does not downgrade them:
+
+- Exactly one `# Feature Readiness: <feature>` H1 with a filled feature name.
+- `- Verdict:` exactly `READY`, `READY_WITH_ASSUMPTIONS`, or `NOT_READY`. Menus or placeholders containing `/`, `|`, `<`, `>`, or `?` are invalid.
+- `- Contexts:` non-empty.
+- `- Scope/non-goal check:` required for every report, including reports with no security gate.
+- `- Assessed at:` required; it is the point-in-time anchor for the verdict.
+- `## Scores` with exactly the five dimensions (Requirement clarity, Domain context, Technical context, Verification context, Decision completeness), each score exactly `0`, `1`, or `2`, and a non-empty Evidence cell.
+- `## Assumptions` with headers `ID | Assumption | Impact | How verified`. Header order is free; columns are matched by name.
+- `## Gaps` with headers `ID | Missing | Target doc | Why needed | Blocking? | Suggested question/source`. Header order is free.
+- `sdd.sources` must resolve. Every pattern needs at least one match, and at least one match must be a code file (Markdown does not count; SQL does).
+- A `## Contract-change gate` or `## Security-change gate` heading makes that gate applicable: every required row and every decision/status/evidence cell must be filled. To mark a gate not applicable, omit its heading instead of leaving an empty table.
+- Ordinary table cells reject only empty values, `<...>` placeholders, and TODO/TBD. Do not treat `/`, `|`, `N/A`, or file paths as placeholders.
+
+`## Suggested next action` is a B workflow recommendation, not a schema requirement.
+
+### Freshness: point-in-time
+
+Feature reports record what B concluded at `Assessed at`/`baseline`; they are not living documents.
+
+- `check` re-expands every `sdd.sources` pattern. A deleted or moved source root is a `missing source: sdd.sources pattern matches no files` error.
+- `check` does not hash feature-report sources. A code or test file whose content changed after the assessment does not make the report stale and produces no "refresh needed" warning.
+- Feature reports stay outside `docs/sdd/manifest.json`; the manifest continues to exclude `docs/sdd/features/`. Compare a report's `Assessed at`/`baseline` with the current tree when deciding whether to re-assess.
+- If Verification context is `2` but no cited source is a test file, `check` emits a warning, not an error. This keeps a legitimate `NOT_READY` report valid in a repository without tests.
 
 ## What B must not do
 

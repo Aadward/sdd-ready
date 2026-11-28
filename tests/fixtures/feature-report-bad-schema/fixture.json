@@ -1,0 +1,121 @@
+{
+  "description": "Score rows and required tables are a hard schema contract, parsed by header rather than column position.",
+  "cases": [
+    {
+      "id": "check-json-bad-schema",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 1,
+            "json": {
+              "assertions": [
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/bad-verdict/READINESS.md: missing/invalid `- Verdict: <READY|READY_WITH_ASSUMPTIONS|NOT_READY>` (unfilled menus are invalid)"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/missing-score-row/READINESS.md: missing score row `Decision completeness`"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/score-3/READINESS.md: score for `Verification context` must be 0, 1, or 2"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/empty-score/READINESS.md: score for `Requirement clarity` must be 0, 1, or 2"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/extra-score-row/READINESS.md: unknown score row `Security`"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/duplicate-score-row/READINESS.md: duplicate score row `Domain context`"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/missing-tables/READINESS.md: missing `## Assumptions` section"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/missing-tables/READINESS.md: missing `## Gaps` section"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/missing-header/READINESS.md: missing/invalid `- Scope/non-goal check:`"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/missing-header/READINESS.md: missing/invalid `- Assessed at:`"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/empty-cells/READINESS.md: assumptions table row `A-001`: empty Assumption"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/empty-cells/READINESS.md: assumptions table row `A-001`: empty How verified"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/empty-cells/READINESS.md: gaps table row `G-001`: empty Missing"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/empty-cells/READINESS.md: gaps table row `G-001`: empty Target doc"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/bad-table-header/READINESS.md: assumptions table must have headers ID, Assumption, Impact, How verified"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
+                  "value": "docs/sdd/features/bad-table-header/READINESS.md: gaps table must have headers ID, Missing, Target doc, Why needed, Blocking?, Suggested question/source"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "not_contains",
+                  "value": "docs/sdd/features/export-report/READINESS.md"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-human-bad-schema",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}"],
+          "expect": {
+            "returncode": 1,
+            "stdout_contains": [
+              "[ERROR] docs/sdd/features/bad-verdict/READINESS.md: missing/invalid",
+              "[ERROR] docs/sdd/features/missing-score-row/READINESS.md: missing score row",
+              "[ERROR] docs/sdd/features/empty-cells/READINESS.md: gaps table row"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

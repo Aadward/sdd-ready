@@ -50,7 +50,11 @@ Current fixtures:
 |---|---|
 | `clean` | `check` is clean, `inventory` and `manifest` report expected shapes, `manifest --write` resets freshness |
 | `stale` | a source change after `manifest --write` is reported as stale evidence |
-| `feature-report` | a valid feature report is ignored and an invalid menu placeholder is warned about |
+| `feature-report` | a valid feature report passes; menu verdicts and missing score/assumptions/gaps sections are hard errors |
+| `feature-report-gated` | both conditional gates pass with all rows filled; reordered columns parse by header; feature reports stay out of the manifest |
+| `feature-report-bad-schema` | missing/duplicate/extra score rows, scores outside 0–2, missing tables or header lines, empty/placeholder cells, and bad table headers all fail |
+| `feature-report-bad-gates` | an invoked contract/security gate with a missing row or empty decision cell fails |
+| `feature-report-bad-provenance` | zero-match, unresolved, docs-only, and missing sources fail; Verification=2 without a test source is a warning |
 | `missing-required-doc` | a missing required doc is a hard error (exit 1) and appears as `removed` in the manifest |
 | `readiness-multi-index` | a multi-context index with per-context H2 sections is clean, including a >100-line file whose sections stay within budget |
 | `readiness-multi-missing-context` | a context section without its own score table is a hard error |
