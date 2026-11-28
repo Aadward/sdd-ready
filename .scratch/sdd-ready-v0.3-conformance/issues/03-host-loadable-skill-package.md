@@ -4,7 +4,7 @@
 
 **Blocked by:** 01
 
-**Status:** ready-for-agent
+**Status:** resolved
 
 - [ ] Frontmatter parses as YAML, contains only spec-allowed fields, and the skill name matches its directory.
 - [ ] `skills-ref validate` passes in CI.
@@ -23,3 +23,4 @@
 - Verification: `python -m unittest discover -s tests -v` — 77 tests pass (1 validator skip when absent); `agentskills validate ./sdd-ready` (skills-ref 0.1.1 console name) — `Valid skill: sdd-ready`; `python tests/host_smoke.py claude` — `Validation passed` on Claude Code 2.1.173; `python tests/host_smoke.py opencode` — HTTP 204 activation on OpenCode 2.4.2.
 - Claude print-mode invocation was blocked by `402 insufficient balance`; the offline `claude plugin validate --strict` check parses the skill and fails on deliberately broken YAML, so the load smoke is real. OpenCode's `/api/skill` list returned empty for project-local skills on 2.4.2, but the activation endpoint proved discovery and load.
 - Details and manual commands: `docs/host-loadability.md`.
+- Merger: merged into `integration/sdd-ready-v0.3-conformance` as `c04e938` (`merge: ticket 03 host-loadable skill package`, no conflicts). Full harness on the integration branch: 77 tests pass, 1 skipped (`skills-ref`/`agentskills` not installed locally). Packaging re-verified: YAML frontmatter with `license: UNLICENSED`; `sdd-ready/downstream/` gone and `docs/downstream/` present; no `pr-packet`/`review-packet`/`context-pack` inside `sdd-ready/`; a copied install runs `--help` with its `sdd_ready_lib/` sibling. Summary: the skill package is host-loadable, spec-shaped, license-stated, and free of downstream PR material.
