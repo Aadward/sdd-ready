@@ -63,6 +63,11 @@
                 {
                   "path": ["errors"],
                   "op": "contains",
+                  "value": "docs/sdd/features/missing-contexts/READINESS.md: missing/invalid `- Contexts:`"
+                },
+                {
+                  "path": ["errors"],
+                  "op": "contains",
                   "value": "docs/sdd/features/empty-cells/READINESS.md: assumptions table row `A-001`: empty Assumption"
                 },
                 {
