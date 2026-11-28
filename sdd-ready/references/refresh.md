@@ -58,8 +58,8 @@ Each doc declares:
 ```yaml
 sdd:
   sources:
-    - src/main/java/com/acme/billing/**
-    - src/test/java/com/acme/billing/**
+    - src/**
+    - tests/**
 ```
 
 Changed file → matching source pattern → affected doc. Also check:
@@ -132,7 +132,7 @@ Do not manufacture edits, reorder sections, or rewrite for style.
 
 ```md
 ## 2026-11-28 — post-merge `add-refund-policy`
-- Changed sources: `src/main/java/com/acme/billing/RefundPolicy.java`
+- Changed sources: `src/.../refund_policy.<ext>`
 - Updated: `docs/domain/billing.md#refunds`, `docs/INDEX.md#refunds`
 - New questions: Q-004
 - Resolved: Q-002 (ADR-012)

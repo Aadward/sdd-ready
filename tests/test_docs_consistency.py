@@ -25,12 +25,13 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
-from typing import Dict, Iterable, List, Mapping
+from typing import Dict, Iterable, List, Mapping, Tuple
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SKILL_DIR = REPO_ROOT / "sdd-ready"
@@ -55,15 +56,38 @@ DESIGN = REPO_ROOT / "docs" / "design.md"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import sdd_ready_lib  # noqa: E402  (path set above)
 from sdd_ready_lib.constants import (  # noqa: E402  (path set above)
     BUDGETS,
-    OPTIONAL_DOCS,
     UNKNOWNS_OPEN_BUDGET,
 )
+
+FIXTURES_ROOT = REPO_ROOT / "tests" / "fixtures"
 
 
 def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
+
+
+def run_check_json(root: Path, *extra: str) -> Tuple[int, Dict[str, object]]:
+    """Run the public ``check --json`` command and return its exit code and payload."""
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPTS_DIR / "sdd_ready.py"),
+            "check",
+            "--root",
+            str(root),
+            "--json",
+            *extra,
+        ],
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        timeout=60,
+    )
+    return result.returncode, json.loads(result.stdout)
 
 
 def active_documents() -> Dict[str, str]:
@@ -157,25 +181,18 @@ def fenced_yaml_sources(text: str) -> List[str]:
 def package_versions() -> Dict[str, str]:
     skill_text = read(SKILL_MD)
     version_match = re.search(r"(?m)^\s+version:\s*\"([^\"]+)\"", skill_text)
-    init_text = read(SCRIPTS_DIR / "sdd_ready_lib" / "__init__.py")
-    init_match = re.search(r'(?m)^__version__\s*=\s*"([^"]+)"', init_text)
     return {
         "SKILL.md metadata.version": version_match.group(1) if version_match else "<missing>",
-        "sdd_ready_lib.__version__": init_match.group(1) if init_match else "<missing>",
+        "sdd_ready_lib.__version__": sdd_ready_lib.__version__,
     }
 
 
 class UnknownsCapacityTest(unittest.TestCase):
     """One capacity: 30 open questions, 160 lines, shared by template/checker."""
 
-    def test_checker_constants_express_the_capacity_once(self) -> None:
+    def test_shared_capacity_constants(self) -> None:
         self.assertEqual(BUDGETS["docs/sdd/UNKNOWNS.md"], 160)
         self.assertEqual(UNKNOWNS_OPEN_BUDGET, 30)
-
-        checks = read(SCRIPTS_DIR / "sdd_ready_lib" / "checks.py")
-        self.assertIn("UNKNOWNS_OPEN_BUDGET", checks)
-        self.assertNotRegex(checks, r"open_count\s*>\s*30\b")
-        self.assertNotRegex(checks, r"budget\s+30\b")
 
     def test_template_mirrors_the_capacity(self) -> None:
         template = read(UNKNOWNS_TEMPLATE)
@@ -204,24 +221,8 @@ class UnknownsCapacityTest(unittest.TestCase):
             unknowns = root / "docs" / "sdd" / "UNKNOWNS.md"
             unknowns.parent.mkdir(parents=True)
             unknowns.write_text("# Unknowns\n\n" + entries + "\n", encoding="utf-8")
-            result = subprocess.run(
-                [
-                    sys.executable,
-                    str(SCRIPTS_DIR / "sdd_ready.py"),
-                    "check",
-                    "--root",
-                    str(root),
-                    "--allow-missing",
-                    "--json",
-                ],
-                capture_output=True,
-                text=True,
-                encoding="utf-8",
-                errors="replace",
-                timeout=60,
-            )
-            self.assertEqual(result.returncode, 0, msg=result.stderr)
-            payload = json.loads(result.stdout)
+            returncode, payload = run_check_json(root, "--allow-missing")
+        self.assertEqual(returncode, 0)
         combined = "\n".join(payload["warnings"])
         self.assertIn("31 open questions", combined)
         self.assertIn("budget 30", combined)
@@ -365,10 +366,17 @@ class ArchitectureDecisionsContractTest(unittest.TestCase):
         self.assertIn("The files are optional and may be merged", readiness)
         self.assertIn("warning is intentional", readiness)
 
-    def test_checker_keeps_the_files_optional(self) -> None:
-        self.assertEqual(OPTIONAL_DOCS, ["docs/ARCHITECTURE.md", "docs/DECISIONS.md"])
-        constants = read(SCRIPTS_DIR / "sdd_ready_lib" / "constants.py")
-        self.assertRegex(constants, r"(?s)optional files.*warning is intentional")
+    def test_check_warns_but_does_not_fail_when_optional_docs_are_merged(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="sdd-ready-optional-docs-") as location:
+            root = Path(location) / "clean"
+            shutil.copytree(str(FIXTURES_ROOT / "clean"), str(root))
+            (root / "docs" / "ARCHITECTURE.md").unlink()
+            (root / "docs" / "DECISIONS.md").unlink()
+            returncode, payload = run_check_json(root)
+        self.assertEqual(returncode, 0)
+        self.assertEqual(payload["errors"], [])
+        self.assertIn("docs/ARCHITECTURE.md: optional doc missing", payload["warnings"])
+        self.assertIn("docs/DECISIONS.md: optional doc missing", payload["warnings"])
 
     def test_output_lists_mark_the_merge_exception(self) -> None:
         for path in (SKILL_MD, SKILL_DIR / "README.md"):
@@ -502,6 +510,27 @@ class PortableTemplatesTest(unittest.TestCase):
         "src/test/resources/",
     )
     JAVA_ONLY_BUILD_FILES = ("pom.xml", "build.gradle", "build.gradle.kts", "mvnw", "gradlew")
+    CORE_REFERENCES = (
+        "artifact-spec.md",
+        "feature-readiness.md",
+        "question-protocol.md",
+        "readiness.md",
+        "refresh.md",
+    )
+
+    def test_core_references_do_not_hardcode_java_layouts(self) -> None:
+        for name in self.CORE_REFERENCES:
+            text = read(SKILL_DIR / "references" / name)
+            for glob in self.JAVA_ONLY_GLOBS:
+                self.assertNotIn(glob, text, msg=f"references/{name} hardcodes {glob}")
+            for prefix in ("src/main/", "src/test/"):
+                self.assertNotIn(prefix, text, msg=f"references/{name} hardcodes {prefix}")
+            for build_file in self.JAVA_ONLY_BUILD_FILES:
+                self.assertNotIn(
+                    build_file,
+                    text,
+                    msg=f"references/{name} hardcodes {build_file}; move it to java.md",
+                )
 
     def test_core_templates_do_not_hardcode_java_layouts(self) -> None:
         for path in sorted(TEMPLATES_DIR.glob("*.md")):

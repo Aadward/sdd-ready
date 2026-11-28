@@ -93,8 +93,8 @@ sdd:
   scope: billing
   confidence: mixed
   sources:
-    - src/main/java/com/acme/billing/**
-    - src/test/java/com/acme/billing/**
+    - src/**
+    - tests/**
   verified: 2026-11-28
   baseline: 4d26b8f
 ---
@@ -105,13 +105,13 @@ Rules:
 - `kind`: `agents`, `project`, `domain`, `architecture`, `glossary`, `decisions`, `quality`, `index`, `unknowns`, `autonomy`, `readiness`, `feature-readiness`, `sources`, `state`.
 - `scope`: `global` or a bounded context/module.
 - `confidence`: `verified`, `inferred`, `mixed`, `assumed`, `decided`.
-- `sources`: globs/paths used as evidence. Be specific; avoid `**/*` and generated metadata. Do not use `docs/**` unless the doc intentionally depends on the whole docs tree; broad globs make every doc stale on any edit and hide real drift. For Java, use `src/main/java/**` and `src/test/java/**`; for Maven/Gradle modules, include the module path.
+- `sources`: globs/paths used as evidence. Be specific; avoid `**/*` and generated metadata. Do not use `docs/**` unless the doc intentionally depends on the whole docs tree; broad globs make every doc stale on any edit and hide real drift. Use language-neutral defaults such as `src/**` and `tests/**`; for module layouts, include the module path. Java/Maven/Gradle specifics live in `java.md`.
 - `verified`: date of last verification, not last edit.
 - `baseline` (optional): the git commit the evidence was checked against; record it when the repo is a git checkout.
 
 If the team does not want frontmatter, use `docs/sdd/evidence.json`. Do not omit provenance.
 
-Readiness reports are evidence about code, not about other docs. `READINESS.md` and feature `READINESS.md` must include the relevant `src/main/**` and `src/test/**` (or module) sources; a docs-only readiness report is invalid because it can never go stale on a code change and would certify A's own prose.
+Readiness reports are evidence about code, not about other docs. `READINESS.md` and feature `READINESS.md` must include the relevant `src/**` and `tests/**` (or module) sources; a docs-only readiness report is invalid because it can never go stale on a code change and would certify A's own prose.
 
 ## Document rules
 
@@ -147,7 +147,7 @@ Example:
 ```md
 | ID | Rule | Evidence | Test | Status |
 |---|---|---|---|---|
-| BR-BILLING-003 | Refunds within 30 days are auto-approved; older refunds require manual approval | `src/main/java/.../RefundPolicy.java#refund` | `RefundPolicyTest.java` | verified |
+| BR-BILLING-003 | Refunds within 30 days are auto-approved; older refunds require manual approval | `src/.../refund_policy.<ext>#refund` | `tests/.../test_refund_policy.<ext>` | verified |
 ```
 
 ### ARCHITECTURE.md

@@ -73,7 +73,8 @@ Current fixtures:
 | `feature-report-gated` | both conditional gates pass with all rows filled; reordered columns parse by header; feature reports stay out of the manifest |
 | `feature-report-bad-schema` | missing/duplicate/extra score rows, scores outside 0–2, missing tables or header lines, empty/placeholder cells, and bad table headers all fail |
 | `feature-report-bad-gates` | an invoked contract/security gate with a missing row or empty decision cell fails |
-| `feature-report-bad-provenance` | zero-match, unresolved, docs-only, and missing sources fail; Verification=2 without a test source is a warning |
+| `feature-report-bad-provenance` | zero-match, unresolved, docs-only, and missing sources fail; Verification=2 without a test source is a hard error |
+| `feature-report-optional-sources` | merged `docs/ARCHITECTURE.md` / `docs/DECISIONS.md` may zero-match; a non-optional missing source still fails; a legitimate `NOT_READY` report with Verification=1 and no test source still passes |
 | `missing-required-doc` | a missing required doc is a hard error (exit 1) and appears as `removed` in the manifest |
 | `readiness-multi-index` | a multi-context index with per-context H2 sections is clean, including a >100-line file whose sections stay within budget |
 | `readiness-multi-missing-context` | a context section without its own score table is a hard error |

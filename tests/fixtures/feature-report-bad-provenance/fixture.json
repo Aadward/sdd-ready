@@ -31,13 +31,8 @@
                   "value": "docs/sdd/features/missing-sources/READINESS.md: missing sdd.sources"
                 },
                 {
-                  "path": ["warnings"],
-                  "op": "contains",
-                  "value": "docs/sdd/features/no-test-source/READINESS.md: Verification context is 2 but sdd.sources cites no test source"
-                },
-                {
                   "path": ["errors"],
-                  "op": "not_contains",
+                  "op": "contains",
                   "value": "docs/sdd/features/no-test-source/READINESS.md: Verification context is 2 but sdd.sources cites no test source"
                 },
                 {
@@ -60,7 +55,7 @@
             "returncode": 1,
             "stdout_contains": [
               "[ERROR] docs/sdd/features/zero-match/READINESS.md: missing source:",
-              "[WARN] docs/sdd/features/no-test-source/READINESS.md: Verification context is 2"
+              "[ERROR] docs/sdd/features/no-test-source/READINESS.md: Verification context is 2"
             ]
           }
         }

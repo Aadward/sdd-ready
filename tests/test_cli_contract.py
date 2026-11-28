@@ -549,6 +549,35 @@ class DryRunTest(unittest.TestCase):
                 self.assertFalse((root / MANIFEST_REL).exists())
 
 
+class InventoryBudgetTest(unittest.TestCase):
+    def test_max_files_bounds_the_java_scan(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="sdd-ready-inventory-budget-") as location:
+            root = Path(location)
+            (root / "pom.xml").write_text("<project/>\n", encoding="utf-8")
+            java_dir = root / "src" / "main" / "java" / "demo"
+            java_dir.mkdir(parents=True)
+            for index in range(6):
+                (java_dir / f"Type{index}.java").write_text(
+                    "class Type {}\n", encoding="utf-8"
+                )
+
+            result = run_helper(
+                ["inventory", "--root", str(root), "--max-files", "2", "--json"]
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            document = parse_json(self, result)
+            self.assertLessEqual(document["files_scanned"], 2)
+            java = document["java"]
+            self.assertIsInstance(java, dict)
+            assert isinstance(java, dict)
+            counted = java["main_java_files"] + java["test_java_files"]
+            self.assertLessEqual(
+                counted,
+                document["files_scanned"],
+                msg="detect_java must honor the same --max-files bound as inventory",
+            )
+
+
 class ImportAndCopySmokeTest(unittest.TestCase):
     def test_import_smoke_without_site_packages(self) -> None:
         modules = [
@@ -557,6 +586,8 @@ class ImportAndCopySmokeTest(unittest.TestCase):
             "sdd_ready_lib.checks",
             "sdd_ready_lib.constants",
             "sdd_ready_lib.evidence",
+            "sdd_ready_lib.feature_gates",
+            "sdd_ready_lib.feature_provenance",
             "sdd_ready_lib.feature_reports",
             "sdd_ready_lib.frontmatter",
             "sdd_ready_lib.fsutil",
@@ -565,6 +596,8 @@ class ImportAndCopySmokeTest(unittest.TestCase):
             "sdd_ready_lib.markdown",
             "sdd_ready_lib.output",
             "sdd_ready_lib.readiness",
+            "sdd_ready_lib.readiness_report",
+            "sdd_ready_lib.report_schema",
         ]
         code = "import " + ", ".join(modules) + "\nimport sdd_ready_lib\nprint(sdd_ready_lib.__version__)\n"
         env = os.environ.copy()

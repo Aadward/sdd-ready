@@ -20,14 +20,20 @@ from sdd_ready_lib.constants import (
 from sdd_ready_lib.evidence import (
     build_manifest,
     compare_manifest,
-    domain_layout_alternative,
-    expand_sources,
+    resolve_source_pattern,
+    source_pattern_issue,
 )
 from sdd_ready_lib.feature_reports import check_feature_reports
 from sdd_ready_lib.fsutil import read_text
 from sdd_ready_lib.frontmatter import sdd_meta
 from sdd_ready_lib.markdown import check_code_anchors, check_links
-from sdd_ready_lib.output import EXIT_FAIL, EXIT_OK, EXIT_USAGE, eprint, print_json
+from sdd_ready_lib.output import (
+    EXIT_FAIL,
+    EXIT_OK,
+    EXIT_USAGE,
+    print_json,
+    resolve_cli_root,
+)
 from sdd_ready_lib.readiness import (
     READINESS_CONTEXT_BUDGET,
     READINESS_DIR,
@@ -70,9 +76,8 @@ def check_unknowns(doc: Path, text: str) -> Tuple[int, int, List[str]]:
 
 
 def cmd_check(args: argparse.Namespace) -> int:
-    root = Path(args.root).resolve()
-    if not root.is_dir():
-        eprint(f"Not a directory: {root}")
+    root = resolve_cli_root(args.root)
+    if root is None:
         return EXIT_USAGE
     errors: List[str] = []
     warnings: List[str] = []
@@ -147,12 +152,11 @@ def cmd_check(args: argparse.Namespace) -> int:
                         pattern = str(source).strip()
                         if not pattern:
                             continue
-                        if "<" in pattern or ">" in pattern:
-                            warnings.append(f"{rel}: unresolved placeholder in sdd.sources: `{pattern}`")
+                        issue = source_pattern_issue(pattern)
+                        if issue:
+                            warnings.append(f"{rel}: {issue}")
                             continue
-                        if not expand_sources(root, [pattern])["files"]:
-                            if domain_layout_alternative(root, pattern):
-                                continue
+                        if resolve_source_pattern(root, pattern) is None:
                             warnings.append(f"{rel}: sdd.sources pattern matches no files: `{pattern}`")
                 if not meta.get("verified"):
                     warnings.append(f"{rel}: missing sdd.verified")
