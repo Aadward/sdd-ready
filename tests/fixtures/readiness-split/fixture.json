@@ -1,0 +1,93 @@
+{
+  "description": "A two-context monorepo with one index and one readiness report per context.",
+  "cases": [
+    {
+      "id": "check-json",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "required_keys": ["root", "errors", "warnings"],
+              "assertions": [
+                {"path": ["errors"], "op": "equals", "value": []},
+                {"path": ["warnings"], "op": "equals", "value": []}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "check-strict",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--strict", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {"path": ["errors"], "op": "equals", "value": []},
+                {"path": ["warnings"], "op": "equals", "value": []}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "manifest-json",
+      "steps": [
+        {
+          "argv": ["manifest", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "required_keys": ["manifest", "comparison", "written"],
+              "assertions": [
+                {"path": ["manifest", "docs"], "op": "contains", "value": "docs/sdd/READINESS.md"},
+                {"path": ["manifest", "docs"], "op": "contains", "value": "docs/sdd/readiness/billing.md"},
+                {"path": ["manifest", "docs"], "op": "contains", "value": "docs/sdd/readiness/payments.md"},
+                {"path": ["manifest", "docs", "docs/sdd/readiness/billing.md", "scope"], "op": "equals", "value": "billing"},
+                {"path": ["comparison", "status"], "op": "equals", "value": "ok"},
+                {"path": ["comparison", "docs", "docs/sdd/readiness/payments.md", "status"], "op": "equals", "value": "fresh"}
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "manifest-write-refreshes",
+      "copy_fixture": true,
+      "steps": [
+        {
+          "argv": ["manifest", "--root", "{root}", "--write", "--json"],
+          "expect": {
+            "returncode": 0,
+            "files_exist": ["docs/sdd/manifest.json"],
+            "json": {
+              "assertions": [
+                {"path": ["written"], "op": "equals", "value": true},
+                {"path": ["comparison", "status"], "op": "equals", "value": "ok"}
+              ]
+            }
+          }
+        },
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 0,
+            "json": {
+              "assertions": [
+                {"path": ["errors"], "op": "equals", "value": []},
+                {"path": ["warnings"], "op": "equals", "value": []}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

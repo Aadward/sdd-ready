@@ -1,12 +1,152 @@
-"""Markdown link, heading, and code-anchor checks."""
+"""Markdown link, heading, code-anchor, and section/table helpers."""
 from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import List, Optional, Set
+from typing import List, Optional, Set, Tuple
 
 from sdd_ready_lib.constants import HEADING_RE, LINK_RE
 from sdd_ready_lib.fsutil import read_text
+
+
+def strip_emphasis(value: str) -> str:
+    """Remove surrounding markdown emphasis/backticks and extra whitespace."""
+    return re.sub(r"^[*_`\s]+|[*_`\s]+$", "", value.strip())
+
+
+def normalize_label(value: str) -> str:
+    """Lowercase, expand ``&``, and drop non-alphanumerics for label matching."""
+    return re.sub(r"[^a-z0-9]+", "", value.lower().replace("&", "and"))
+
+
+def _is_fence(line: str) -> bool:
+    stripped = line.lstrip()
+    return stripped.startswith("```") or stripped.startswith("~~~")
+
+
+def iter_unfenced_lines(text: str):
+    """Yield ``(line_number, line)`` outside fenced code blocks (1-based numbers)."""
+    in_fence = False
+    for number, line in enumerate(text.splitlines(), start=1):
+        if _is_fence(line):
+            in_fence = not in_fence
+            continue
+        if not in_fence:
+            yield number, line
+
+
+def split_blocks(text: str, level: int) -> Tuple[List[str], List[Tuple[str, str]]]:
+    """Split *text* at headings of exactly *level*.
+
+    Returns ``(preamble_lines, sections)`` where *preamble_lines* is everything
+    before the first matching heading (including a leading H1). Headings inside
+    fenced code blocks never split a section.
+    """
+    preamble: List[str] = []
+    sections: List[Tuple[str, str]] = []
+    title: Optional[str] = None
+    body: List[str] = []
+    in_fence = False
+
+    def flush() -> None:
+        nonlocal title, body
+        if title is not None:
+            sections.append((title, "\n".join(body)))
+        title = None
+        body = []
+
+    for line in text.splitlines():
+        if _is_fence(line):
+            in_fence = not in_fence
+            (body if title is not None else preamble).append(line)
+            continue
+        if not in_fence:
+            match = re.match(r"^(#{1,6})\s+(.+?)\s*$", line)
+            if match:
+                hashes = match.group(1)
+                if len(hashes) == level:
+                    flush()
+                    title = match.group(2)
+                    continue
+                if len(hashes) < level and title is not None:
+                    flush()
+                    preamble.append(line)
+                    continue
+        (body if title is not None else preamble).append(line)
+    flush()
+    return preamble, sections
+
+
+def split_sections(text: str, level: int) -> List[Tuple[str, str]]:
+    """Split *text* at headings of exactly *level*, ignoring fenced examples."""
+    return split_blocks(text, level)[1]
+
+
+def split_row(line: str) -> List[str]:
+    """Split one pipe-table row, honoring escaped pipes."""
+    line = line.strip()
+    if line.startswith("|"):
+        line = line[1:]
+    if line.endswith("|") and not line.endswith("\\|"):
+        line = line[:-1]
+    cells: List[str] = []
+    current: List[str] = []
+    escaped = False
+    for char in line:
+        if escaped:
+            current.append(char)
+            escaped = False
+        elif char == "\\":
+            escaped = True
+        elif char == "|":
+            cells.append("".join(current).strip())
+            current = []
+        else:
+            current.append(char)
+    cells.append("".join(current).strip())
+    return cells
+
+
+def tables(text: str) -> List[Tuple[List[str], List[List[str]]]]:
+    """Return ``(header, rows)`` for every pipe table outside fenced code."""
+    found: List[Tuple[List[str], List[List[str]]]] = []
+    block: List[str] = []
+    in_fence = False
+
+    def flush() -> None:
+        if not block:
+            return
+        header = split_row(block[0])
+        rows: List[List[str]] = []
+        for raw in block[1:]:
+            cells = split_row(raw)
+            if cells and all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells if cell):
+                continue
+            rows.append(cells)
+        if len(header) >= 2:
+            found.append((header, rows))
+        block.clear()
+
+    for line in text.splitlines():
+        if _is_fence(line):
+            in_fence = not in_fence
+            flush()
+            continue
+        if not in_fence and line.strip().startswith("|"):
+            block.append(line)
+        else:
+            flush()
+    flush()
+    return found
+
+
+def header_index(header: List[str], label: str) -> Optional[int]:
+    """Return the index of the header cell whose normalized value starts with *label*."""
+    wanted = normalize_label(label)
+    for index, cell in enumerate(header):
+        if normalize_label(cell).startswith(wanted):
+            return index
+    return None
 
 
 def slugify_heading(text: str) -> str:

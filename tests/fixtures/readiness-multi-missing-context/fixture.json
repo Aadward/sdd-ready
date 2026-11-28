@@ -1,0 +1,22 @@
+{
+  "description": "A multi-context index where one context section has no score table.",
+  "cases": [
+    {
+      "id": "check-json-rejects-incomplete-context",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 1,
+            "json": {
+              "required_keys": ["root", "errors", "warnings"],
+              "assertions": [
+                {"path": ["errors"], "op": "contains", "value": "docs/sdd/READINESS.md: context `payments`: missing `### Scores` section"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "description": "A split readiness repository with a context report that the index does not declare.",
+  "cases": [
+    {
+      "id": "check-json-rejects-unindexed-context",
+      "steps": [
+        {
+          "argv": ["check", "--root", "{root}", "--json"],
+          "expect": {
+            "returncode": 1,
+            "json": {
+              "required_keys": ["root", "errors", "warnings"],
+              "assertions": [
+                {"path": ["errors"], "op": "contains", "value": "docs/sdd/readiness/payments.md: context `payments` is not listed in sdd.contexts"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
