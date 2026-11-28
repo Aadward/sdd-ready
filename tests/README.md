@@ -13,6 +13,14 @@ python -m unittest discover -s tests -v
 Requires Python 3.9+ and uses only the standard library. The harness makes no
 network calls.
 
+`test_cli_contract.py` is the subprocess-level contract suite: help/version and
+usage errors, root-not-a-directory errors, exact JSON key sets, selected human
+output and warning order, manifest new/stale/fresh/removed states and
+`--write`, `manifest --dry-run` and its conflict with `--write`, and an import
+smoke plus copied-skill run. `test_script_hygiene.py` proves the helper imports
+only the standard library and that `inventory`, `check`, and `manifest` run
+with network audit events blocked.
+
 ## Fixtures
 
 Every directory under `tests/fixtures` with a `fixture.json` descriptor is
@@ -48,6 +56,10 @@ A step supports:
 
 Set `"copy_fixture": true` on a case that writes files, so it runs against a
 temporary copy and never mutates the committed fixture.
+
+`manifest --dry-run` is an explicit no-write mode and is tested in the contract
+suite. New manifest state transitions that need file mutation are easier to
+express there than in a committed fixture descriptor.
 
 Fixtures are marked `-text` in the root `.gitattributes`. Their committed
 manifests hash the files, so line-ending conversion would make the `clean`
