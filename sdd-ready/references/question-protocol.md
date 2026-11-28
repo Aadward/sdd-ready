@@ -4,6 +4,17 @@ Goal: minimize human interruption without silently inventing business facts.
 
 **Explore-first, ask-last:** a question is the last resort after the repository evidence is exhausted, not the entry point.
 
+## Contents
+
+- [Who asks](#who-asks)
+- [Classify first](#classify-first)
+- [Question template (A only)](#question-template-a-only)
+- [Batching](#batching)
+- [Defaults](#defaults)
+- [Hard stops](#hard-stops)
+- [Answer handling](#answer-handling)
+- [B's gap list is not a question](#bs-gap-list-is-not-a-question)
+
 ## Who asks
 
 - **A (bootstrap/refresh)** may ask at most 5 high-impact questions per run. Refresh defaults to writing non-blocking gaps to `UNKNOWNS.md`; only blocking/high-impact questions interrupt.

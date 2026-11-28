@@ -2,6 +2,17 @@
 
 `sdd-ready` stays language-agnostic; this file covers the Java-first path. Default is **stdlib + regex + optional `rg`/`ctags`**. Do not require JavaParser or tree-sitter.
 
+## Contents
+
+- [Inventory](#inventory)
+- [Index level](#index-level)
+- [Evidence priority](#evidence-priority)
+- [Spring hints](#spring-hints)
+- [Jakarta EE hints](#jakarta-ee-hints)
+- [Anchors](#anchors)
+- [Rules](#rules)
+- [Pilot notes](#pilot-notes)
+
 ## Inventory
 
 Detect:
