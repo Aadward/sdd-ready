@@ -32,6 +32,14 @@ design docs, changelogs, pilot/calibration reports, and `tests/fixtures/**` are
 excluded because they intentionally preserve old values; the historical design
 docs are checked only for an explicit `0.3.0` banner.
 
+`test_doc_navigation.py` is the navigation and dedup contract: every reference
+longer than 100 lines has a complete table of contents, every reference has one
+tagged "Read when" pointer in `SKILL.md`, the main skill stays inside the
+300-line / 2.5k-token split trigger, and reference rule bodies are not copied
+back into the main skill. It uses an explicit reference allowlist and a
+fence-aware heading parser, so headings inside examples are ignored. Token
+counts use `ceil(characters / 4)` as a documented stdlib-only approximation.
+
 ## Host loadability
 
 `test_skill_package.py` covers the installable package: copied-package

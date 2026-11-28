@@ -4,6 +4,25 @@ B answers one question: **can an SDD framework take this feature and produce imp
 
 B does not produce those artifacts. It only assesses and reports gaps.
 
+## Contents
+
+- [Inputs](#inputs)
+- [Non-interactive](#non-interactive)
+- [Context routing](#context-routing)
+- [Rubric (5 dimensions, 0-2)](#rubric-5-dimensions-02)
+- [Contract-change gate](#contract-change-gate)
+  - [Contract inventory checklist (fill before verdict)](#contract-inventory-checklist-fill-before-verdict)
+- [Security-change classification](#security-change-classification)
+  - [Remote auth/permission decision table](#remote-authpermission-decision-table)
+- [Implementation choice vs context gap](#implementation-choice-vs-context-gap)
+- [Verdict](#verdict)
+- [Gap taxonomy](#gap-taxonomy)
+- [Report template](#report-template)
+- [Report schema contract (enforced by check)](#report-schema-contract-enforced-by-check)
+  - [Freshness: point-in-time](#freshness-point-in-time)
+- [What B must not do](#what-b-must-not-do)
+- [Calibration protocol](#calibration-protocol)
+
 ## Inputs
 
 - Feature/requirement: a sentence or paragraph.
