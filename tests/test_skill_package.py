@@ -15,6 +15,7 @@ from __future__ import annotations
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -47,6 +48,7 @@ REQUIRED_SKILL_FILES = (
     "assets/templates/READINESS.md",
     "assets/templates/FEATURE_READINESS.md",
     "scripts/sdd_ready.py",
+    "scripts/sdd_ready_lib/__init__.py",
 )
 
 # Paths that must never ship inside the installed readiness-gate skill.
@@ -140,6 +142,10 @@ def iter_package_paths(root: Path):
     for path in root.rglob("*"):
         if path.is_file():
             yield path.relative_to(root).as_posix()
+
+
+def markdown_link_targets(text: str) -> List[str]:
+    return re.findall(r"\[[^\]]+\]\(([^)]+)\)", text)
 
 
 class FrontmatterTest(unittest.TestCase):
@@ -276,6 +282,45 @@ class InstalledCopyTest(unittest.TestCase):
                     forbidden,
                     lowered,
                     msg=f"move {relative!r} out of the installable skill directory",
+                )
+
+    def test_copied_helper_runs_with_its_sibling_package(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="sdd-ready-helper-") as location:
+            installed = Path(location) / "sdd-ready"
+            shutil.copytree(str(SKILL_DIR), str(installed))
+            result = subprocess.run(
+                [sys.executable, str(installed / "scripts" / "sdd_ready.py"), "--help"],
+                cwd=str(installed),
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=60,
+            )
+            output = f"stdout:\n{result.stdout}\nstderr:\n{result.stderr}"
+            self.assertEqual(result.returncode, 0, msg=f"copied helper failed\n{output}")
+            self.assertIn("usage", result.stdout.lower(), msg=f"copied helper has no help text\n{output}")
+
+
+class PackageLinksTest(unittest.TestCase):
+    def test_relative_markdown_links_stay_inside_the_installed_package(self) -> None:
+        package_root = SKILL_DIR.resolve()
+        for name in ("SKILL.md", "README.md"):
+            document = SKILL_DIR / name
+            for target in markdown_link_targets(document.read_text(encoding="utf-8")):
+                if target.startswith(("http://", "https://", "mailto:", "#")):
+                    continue
+                if "{" in target or "<" in target:
+                    continue
+                path_part = target.split("#", 1)[0]
+                resolved = (document.parent / path_part).resolve()
+                self.assertTrue(
+                    resolved.is_relative_to(package_root),
+                    msg=f"{name} links outside the installed package: {target}",
+                )
+                self.assertTrue(
+                    resolved.exists(),
+                    msg=f"{name} has a broken relative link: {target}",
                 )
 
 

@@ -27,6 +27,7 @@ B is **non-interactive**: it scores 5 dimensions, returns `READY` / `READY_WITH_
 - **`docs/design.md`** — earlier long-form analysis; some sections are superseded.
 - **`docs/research/`** — primary-source research and Java pilot candidates.
 - **`docs/downstream/`** — PR/review backlog kept outside the installable skill package.
+- **`docs/host-loadability.md`** — package validation, host smoke commands, and local results.
 
 ## Context layer
 
@@ -63,6 +64,8 @@ Copy `sdd-ready/` into your agent's skills directory:
 - Codex user: `~/.agents/skills/sdd-ready/`
 
 Then ask: “Use sdd-ready to bootstrap this repo” or “Use sdd-ready to assess this feature.”
+
+Validate the package and run the host smokes with the commands in [`docs/host-loadability.md`](docs/host-loadability.md).
 
 ## Verify the helper script
 
